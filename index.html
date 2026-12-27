@@ -16,11 +16,14 @@
     <a class="card lilac" href="oquvchi/"><i class="scene" data-art="1"></i><h2>O‘quvchi</h2><p>1-darsdan boshlab o‘rganadi, vazifani bajaradi va ishini yuklaydi.</p><span class="btn">O‘quvchi tomoni</span></a>
     <a class="card mint" href="oqituvchi/"><i class="scene" data-art="4"></i><h2>O‘qituvchi</h2><p>Ishlarni tekshiradi, yulduz qo‘yadi va darsni qanday o‘tishni ko‘radi.</p><span class="btn">O‘qituvchi tomoni</span></a>
   </div>
-  <p class="mute">Bu namuna: ismlar o‘ylab topilgan, ma’lumot faqat shu brauzerda saqlanadi. Ikkala tomonni bitta brauzerda ochsangiz, o‘quvchi yuklagan ish o‘qituvchida ko‘rinadi.</p>
+  <p class="mute" id="izoh">Bu namuna: ismlar o‘ylab topilgan, ma’lumot faqat shu brauzerda saqlanadi. Ikkala tomonni bitta brauzerda ochsangiz, o‘quvchi yuklagan ish o‘qituvchida ko‘rinadi.</p>
 </main>
 <script type="module">
 import { art } from "./public/art.js";
+import { CLOUD } from "./public/config.js";
 for (const x of document.querySelectorAll("[data-art]")) x.innerHTML = art(+x.dataset.art);
+// Umumiy baza ulangan bo‘lsa, ikki sahifa haqiqiy, namuna esa alohida
+if (CLOUD) document.querySelector("#izoh").innerHTML = `O‘quvchi kod bilan, o‘qituvchi parol bilan kiradi. Avval ko‘rib chiqmoqchimisiz? <a class="link" href="public/">Namunani ochish</a>`;
 </script>
 </body>
 </html>

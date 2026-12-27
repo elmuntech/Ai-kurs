@@ -22,7 +22,7 @@ const stageCount = (prog, n) => STAGES[n - 1].lessons.filter(l => sent(prog[l.id
 const ACCEPT = "image/*,video/mp4,video/quicktime,video/webm,audio/*,.pdf,.docx,.xlsx,.txt,.md,.zip";
 
 let S = null;                 // serverdan kelgan holat
-const ui = { stage: {}, quiz: {}, invite: null, pick: null, confirm: null, asTeacher: false, up: null, form: "matn" };
+const ui = { stage: {}, quiz: {}, invite: null, pick: null, confirm: null, asTeacher: SIDE === "teacher", setup: false, up: null, form: "matn" };
 const mem = { get(k) { try { return JSON.parse(localStorage.getItem("kurs:" + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem("kurs:" + k, JSON.stringify(v)); } catch {} } };
 const own = k => `${DEMO ? "demo-" + api.as : S.me?.id || "t"}:${k}`;
 
@@ -94,7 +94,7 @@ function path(teacher) {
 }
 
 // Darsda beriladigan narsalar: skill va kerak bo'ladigan obuna
-const skillBtns = s => `<div class="row">${api.zip(s) ? `<a class="btn low" href="${api.zip(s)}">${ic("down")}Zip olish</a>` : ""}<button class="btn low ${api.zip(s) ? "alt" : ""}" data-act="copySkill" data-id="${s.id}">${ic("copy")}Matnini nusxalash</button></div>`;
+const skillBtns = s => `<div class="row">${api.zip(s) ? `<a class="btn low" href="${api.zip(s)}" download="${s.id}.zip">${ic("down")}Zip olish</a>` : ""}<button class="btn low ${api.zip(s) ? "alt" : ""}" data-act="copySkill" data-id="${s.id}">${ic("copy")}Matnini nusxalash</button></div>`;
 const gifts = l => SKILLS.filter(s => s.from === l.id).map(s => `<div class="note lilac row sp"><div style="flex:1 1 260px"><b>Yangi skill: ${esc(s.name)}</b><p>${esc(s.what)}</p></div>${skillBtns(s)}</div>`).join("")
   + TOOLS.filter(t => t.price && t.from === l.id).map(t => `<div class="note sun row sp"><div style="flex:1 1 260px"><b>Shu darsdan olsa bo'ladi: ${esc(t.name)}, oyiga ${usd(t.price)}</b><p>${esc(t.free)}</p></div><a class="btn low" href="#asboblar">Xarajatlarim</a></div>`).join("");
 const promptBox = l => l.prompt ? `<div class="prompt"><div class="row sp"><h3>Tayyor prompt</h3><button class="btn low alt" data-act="copy" data-lid="${l.id}">${ic("copy")}Nusxa olish</button></div><pre>${esc(l.prompt)}</pre></div>` : "";
@@ -205,7 +205,7 @@ function people() {
   const q = queue(), boss = q.filter(x => x.l.boss).length, inv = ui.invite;
   return `<div class="grid"><section class="card w7 sun"><h3>Tekshirishni kutmoqda</h3><p class="big num">${q.length}</p><p>${boss ? `${boss} tasi boss: o'quvchi keyingi bosqichga o'ta olmay turibdi.` : q.length ? "O'quvchi javobingizni kutyapti." : "Hamma ish tekshirilgan."}</p><div class="end"><a class="btn" href="#tekshirish">Tekshirish${ic("arrow")}</a></div></section>
   <form data-form="add" class="card w5 lilac"><h2>O'quvchi qo'shish</h2><label class="f">Ism va familiya<input id="nm" name="name" required maxlength="80" autocomplete="off"></label><div class="end"><button class="btn">Kod olish</button></div></form>
-  ${inv ? `<section class="card w12 ink"><h3>${esc(inv.name)} uchun kirish kodi</h3><p class="code num">${esc(inv.code)}</p><p class="mute">${SIDE ? "Namunada kod so'ralmaydi: yangi o'quvchi «O'quvchi tomoni» sahifasida tugma bo'lib chiqadi." : "Kod faqat hozir ko'rinadi. Yo'qolsa, yangisini berasiz."}</p><div class="row"><button class="btn" data-act="copyInvite">${ic("copy")}Taklif matnini nusxalash</button><button class="btn alt" data-act="closeInvite">Yopish</button></div></section>` : ""}
+  ${inv ? `<section class="card w12 ink"><h3>${esc(inv.name)} uchun kirish kodi</h3><p class="code num">${esc(inv.code)}</p><p class="mute">${DEMO ? "Namunada kod so'ralmaydi: yangi o'quvchi «O'quvchi tomoni» sahifasida tugma bo'lib chiqadi." : "Kod faqat hozir ko'rinadi. Yo'qolsa, yangisini berasiz."}</p><div class="row"><button class="btn" data-act="copyInvite">${ic("copy")}Taklif matnini nusxalash</button><button class="btn alt" data-act="closeInvite">Yopish</button></div></section>` : ""}
   ${rows.length ? rows.map(r => { const l = lesson(r.st.current), why = lockReason(r.progress, l.id); return `<section class="card w6 person"><div class="row sp"><div class="row"><span class="ava ${color(l)}">${esc(r.name[0])}</span><div><h2>${esc(r.name)}</h2><span class="mute sm">${r.st.level}, ${r.st.xp} XP</span></div></div>${r.quiet >= 2 ? `<span class="chip back">${r.quiet} haftadan beri ish yo'q</span>` : `<span class="chip">${r.last ? `Oxirgi ish: ${day(r.last)}` : "Hali boshlamagan"}</span>`}</div>
     <div class="ten" role="img" aria-label="30 darsdan ${r.st.done} tasi yuklandi">${STAGES.map(s => `<i class="${s.color}"><b style="width:${pct(stageCount(r.progress, s.n), 3)}%"></b></i>`).join("")}</div>
     <p><b>${l.id}-dars. ${esc(l.title)}</b><br><span class="mute">${why ? esc(why) : `${r.progress[l.id]?.step || 0} / ${l.steps.length} qadam bajarilgan`}</span></p>
@@ -245,8 +245,8 @@ const method = () => `<div class="grid"><section class="card w8 hero mint" style
 
 // ---------- umumiy ----------
 const login = () => `<div class="login"><div class="lilac">${art(7)}<h1>AI bilan video qilishni noldan o'rganing</h1></div><div class="card">
-<h2>${ui.asTeacher ? "O'qituvchi" : "Darsga kirish"}</h2><form data-form="login">${ui.asTeacher ? `<label class="f">Parol<input name="password" type="password" autocomplete="current-password" required></label>` : `<label class="f">O'qituvchi bergan kod<input name="code" required autocomplete="off" autocapitalize="characters" placeholder="ABCD-2345" maxlength="12"></label>`}<button class="btn">Kirish${ic("arrow")}</button></form>
-<button class="mute" style="min-height:44px;text-decoration:underline" data-act="who">${ui.asTeacher ? "Men o'quvchiman" : "Men o'qituvchiman"}</button></div></div>`;
+<h2>${ui.asTeacher ? ui.setup ? "Parol qo'yish" : "O'qituvchi" : "Darsga kirish"}</h2><form data-form="login">${ui.asTeacher ? `${ui.setup ? `<label class="f">Bir martalik kod<input name="setup" required autocomplete="off" maxlength="40"></label>` : ""}<label class="f">${ui.setup ? "Yangi parol, kamida 10 belgi" : "Parol"}<input name="password" type="password" autocomplete="${ui.setup ? "new" : "current"}-password" ${ui.setup ? 'minlength="10"' : ""} required></label>` : `<label class="f">O'qituvchi bergan kod<input name="code" required autocomplete="off" autocapitalize="characters" placeholder="ABCD-2345" maxlength="12"></label>`}<button class="btn">${ui.setup && ui.asTeacher ? "Saqlab kirish" : "Kirish"}${ic("arrow")}</button></form>
+${SIDE === "student" ? `<p class="mute">Kod yo'qmi? Uni o'qituvchingiz beradi.</p>` : SIDE ? `<button class="mute" style="min-height:44px;text-decoration:underline" data-act="setup">${ui.setup ? "Parolim bor" : "Birinchi marta kiryapman"}</button>` : `<button class="mute" style="min-height:44px;text-decoration:underline" data-act="who">${ui.asTeacher ? "Men o'quvchiman" : "Men o'qituvchiman"}</button>`}</div></div>`;
 const NAV = { student: [["bugun", "Bugun", "home"], ["darslar", "Darslar", "path"], ["promptlar", "Promptlar", "pen"], ["asboblar", "Asboblar", "tool"], ["yutuqlar", "Yutuqlar", "star"]],
   teacher: [["asosiy", "Asosiy", "users"], ["tekshirish", "Tekshirish", "task"], ["dastur", "Darslar", "path"], ["promptlar", "Promptlar", "pen"], ["asboblar", "Asboblar", "tool"], ["metodika", "Metodika", "book"]] };
 
@@ -258,7 +258,7 @@ function render() {
   const views = T ? { asosiy: people, tekshirish: review, dastur: () => id ? teacherLesson(id) : path(true), promptlar: prompts, asboblar: toolsPage, metodika: method }
     : { bugun: today, darslar: () => id ? lessonPage(id) : path(false), promptlar: prompts, asboblar: toolsPage, yutuqlar: awards };
   const n = T ? queue().length : LESSONS.filter(l => S.progress[l.id]?.sub?.status === "back").length;
-  const who = SIDE === "teacher" ? [] : SIDE ? api.people().map(x => [x.id, x.name.split(" ")[0]]) : [["dilnoza", "O'quvchi, 7-bosqich"], ["yangi", "Yangi o'quvchi"], ["teacher", "O'qituvchi"]];
+  const who = !DEMO || SIDE === "teacher" ? [] : SIDE ? api.people().map(x => [x.id, x.name.split(" ")[0]]) : [["dilnoza", "O'quvchi, 7-bosqich"], ["yangi", "Yangi o'quvchi"], ["teacher", "O'qituvchi"]];
   const demo = DEMO ? `<div class="demo">${SIDE ? `<b class="side">${T ? "O'qituvchi tomoni" : "O'quvchi tomoni"}</b>` : ""}${who.length ? `<div class="seg">${who.map(([k, t]) => `<button data-act="as" data-k="${k}" aria-pressed="${api.as === k}">${esc(t)}</button>`).join("")}</div>` : ""}${SIDE ? `<a class="link" href="../${T ? "oquvchi" : "oqituvchi"}/" target="_blank">${T ? "O'quvchi tomonini ochish" : "O'qituvchi tomonini ochish"}</a>` : ""}<span>Namuna: ma'lumot faqat shu brauzerda saqlanadi.</span><button data-act="reset" style="text-decoration:underline;min-height:40px">Boshidan</button></div>` : "";
   const name = T ? uz("O'qituvchi") : S.me.name;
   $("#app").innerHTML = uz(`<div class="shell">${demo}<header><a class="logo" href="#${nav[0][0]}"><i>${ic("play")}</i>AI kurs</a>
@@ -290,13 +290,14 @@ const acts = {
   requiz: () => { delete ui.quiz[lid()]; render(); },
   copy: d => copy(lesson(+d.lid).prompt, "Prompt nusxalandi. Claude'ga qo'ying va [ ] ichini o'zingiznikiga almashtiring."),
   who: () => { ui.asTeacher = !ui.asTeacher; render(); },
+  setup: () => { ui.setup = !ui.setup; render(); },
   logout: () => run(async () => { await api.logout(); S = null; render(); }),
   pick: d => { ui.pick = d.k; render(); if (innerWidth < 1080) $(".pane").scrollIntoView(); },
   confirm: d => { ui.confirm = d.id || null; render(); },
   archive: d => run(async () => { await send("archive", { sid: d.id }); ui.confirm = null; render(); toast("O'quvchi kursdan chiqarildi. Ishlari bazada qoldi."); }),
   newCode: d => run(async () => { ui.invite = await send("newCode", { sid: d.id }); render(); scrollTo(0, 0); }),
   closeInvite: () => { ui.invite = null; render(); },
-  copyInvite: () => copy(uz(`Salom, ${ui.invite.name}! AI video kursiga xush kelibsiz.\nManzil: ${location.origin}\nKirish kodingiz: ${ui.invite.code}\nKodni hech kimga bermang.`), "Taklif nusxalandi. Telegramdan yuboring."),
+  copyInvite: () => copy(uz(`Salom, ${ui.invite.name}! AI video kursiga xush kelibsiz.\nManzil: ${SIDE ? new URL("../oquvchi/", location.href).href : location.origin}\nKirish kodingiz: ${ui.invite.code}\nKodni hech kimga bermang.`), "Taklif nusxalandi. Telegramdan yuboring."),
   as: d => run(async () => { api.as = d.k; Object.assign(ui, { stage: {}, quiz: {}, invite: null, pick: null, confirm: null, up: null }); S = await api.state(); go(NAV[S.role][0][0]); }),
   reset: () => run(async () => { await api.reset(); ui.stage = {}; ui.quiz = {}; for (const k of Object.keys(localStorage)) if (k.startsWith("kurs:demo-")) localStorage.removeItem(k); S = await api.state(); render(); toast("Namuna boshlang'ich holatga qaytdi."); }),
 };
@@ -334,7 +335,7 @@ document.addEventListener("submit", e => {
   e.preventDefault();
   const f = e.target, d = Object.fromEntries(new FormData(f)), k = f.dataset.form, id = lid();
   run(async () => {
-    if (k === "login") { S = await api.login(d); ui.asTeacher = false; go(NAV[S.role][0][0]); }
+    if (k === "login") { S = await api.login(d); ui.asTeacher = SIDE === "teacher"; ui.setup = false; go(NAV[S.role][0][0]); }
     if (k === "quiz") {
       const answers = lesson(id).quiz.map((_, i) => +d["q" + i]), first = !S.progress[id]?.quiz;
       await send("quiz", { lid: id, answers });
@@ -360,4 +361,4 @@ document.addEventListener("submit", e => {
 addEventListener("hashchange", () => { render(); if (!location.hash.startsWith("#bosqich-")) scrollTo(0, 0); });
 api.state().then(s => { S = s; render(); }).catch(e => { $("#app").innerHTML = `<p class="boot">${esc(e.message)}</p>`; });
 // Ikkinchi oynada (o'qituvchi yoki o'quvchi tomonida) nimadir o'zgarsa, bu oyna ham yangilanadi
-api.onOther?.(() => /INPUT|TEXTAREA/.test(document.activeElement?.tagName) || run(async () => { S = await api.state(); render(); }));
+api.onOther?.(() => !S || ui.up || /INPUT|TEXTAREA|VIDEO|AUDIO/.test(document.activeElement?.tagName) || run(async () => { const x = await api.state(), old = JSON.stringify({ ...S, now: 0 }); if (JSON.stringify({ ...x, now: 0 }) !== old) { S = x; render(); } }));

@@ -4,7 +4,6 @@ import { readFile } from "node:fs/promises";
 import { mkdirSync, createWriteStream, createReadStream } from "node:fs";
 import { rm, stat, rename } from "node:fs/promises";
 import { pipeline } from "node:stream/promises";
-import { crc32 } from "node:zlib";
 import { DatabaseSync } from "node:sqlite";
 import { randomBytes, randomInt, createHash, scryptSync, timingSafeEqual } from "node:crypto";
 import { dirname, extname, join, resolve, sep } from "node:path";
@@ -12,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { act, view, Bad, canUpload, skillOpen } from "./public/engine.js";
 import { uz } from "./public/curriculum.js";
 import { skillText } from "./public/skills.js";
+import { zip } from "./public/zip.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "public");
 const PORT = +(process.env.PORT || 3000);
@@ -150,17 +150,6 @@ async function sendFile(req, res, u, id) {
   res.writeHead(code, { ...h, "Content-Length": end - start + 1 });
   await pipeline(createReadStream(join(FILES, f.id), { start, end }), res).catch(() => res.destroy()); // tomoshabin videoni yopsa, xato emas
 }
-// Bitta fayli bor, siqilmagan zip: <skill>/SKILL.md
-function zip(path, body) {
-  const n = Buffer.from(path), d = Buffer.from(body), crc = crc32(d);
-  const head = (sig, extra) => { const b = Buffer.alloc(sig === 0x04034b50 ? 30 : 46); b.writeUInt32LE(sig, 0); let o = 4;
-    if (extra) { b.writeUInt16LE(20, o); o += 2; }
-    b.writeUInt16LE(20, o); b.writeUInt16LE(0x800, o + 2); b.writeUInt16LE(0x21, o + 8); b.writeUInt32LE(crc, o + 10); b.writeUInt32LE(d.length, o + 14); b.writeUInt32LE(d.length, o + 18); b.writeUInt16LE(n.length, o + 22); return b; };
-  const a = Buffer.concat([head(0x04034b50), n, d]), c = Buffer.concat([head(0x02014b50, true), n]), e = Buffer.alloc(22);
-  e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(1, 8); e.writeUInt16LE(1, 10); e.writeUInt32LE(c.length, 12); e.writeUInt32LE(a.length, 16);
-  return Buffer.concat([a, c, e]);
-}
-
 export const server = createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "no-referrer");

@@ -2,10 +2,15 @@
 import { act, view, canUpload } from "./engine.js";
 import { LESSONS, uz } from "./curriculum.js";
 import { art } from "./art.js";
+import { CLOUD } from "./config.js";
+import { skillText } from "./skills.js";
+import { zip } from "./zip.js";
 
-export const DEMO = document.querySelector("meta[name=kurs-mode]").content === "demo";
-// GitHub Pages'da ikki alohida kirish bor: /oquvchi/ va /oqituvchi/. Bitta brauzerda ochilsa, ma'lumoti umumiy.
+// GitHub Pages'da ikki alohida kirish bor: /oquvchi/ va /oqituvchi/.
 export const SIDE = document.querySelector("meta[name=kurs-side]")?.content || "";
+// Baza ulangan bo'lsa, bu ikki sahifa haqiqiy ishlaydi. Ulanmagan bo'lsa, namuna.
+const LIVE = !!(SIDE && CLOUD);
+export const DEMO = !LIVE && document.querySelector("meta[name=kurs-mode]").content === "demo";
 
 async function call(path, body) {
   let r;
@@ -32,6 +37,45 @@ const remote = {
       x.status === 200 ? ok(o.file) : fail(x.status === 401 ? "Sessiya tugagan. Sahifani yangilab, qayta kiring." : o.error || "Fayl yuklanmadi."); };
     x.send(file);
   }),
+};
+
+// ---- umumiy baza ----
+const TK = "kurs-kirish-" + SIDE, seen = new Map(); // seen: shu oynada yuklangan fayllar, skill zip'lari
+const tk = { get: () => { try { return localStorage.getItem(TK) || ""; } catch { return tk.v || ""; } }, set: v => { tk.v = v; try { v ? localStorage.setItem(TK, v) : localStorage.removeItem(TK); } catch {} } };
+async function ask(op, b) {
+  let r;
+  try { r = await fetch(CLOUD, { method: "POST", headers: { "Content-Type": "application/json", "x-kurs": tk.get() }, body: JSON.stringify({ ...b, op }) }); }
+  catch { throw new Error(uz("Internet bilan aloqa yo'q. Yozganingiz saqlanib turibdi, ulanib qayta bosing.")); }
+  const o = await r.json().catch(() => ({}));
+  if (r.status === 401) { tk.set(""); return null; }
+  if (!r.ok) throw new Error(o.error || uz("Server javob bermadi. Birozdan keyin qayta urinib ko'ring."));
+  return o;
+}
+const cloud = {
+  state: async () => tk.get() ? (await ask("state"))?.state || null : null,
+  async login(b) { const r = await ask("login", b); tk.set(r.token); return r.state; },
+  async logout() { await ask("logout").catch(() => {}); tk.set(""); },
+  act: (action, a) => ask("act", { ...a, action }),
+  url: f => seen.get(f.id) || f.url || "",
+  zip(s) { if (!seen.has(s.id)) seen.set(s.id, URL.createObjectURL(new Blob([zip(s.id + "/SKILL.md", skillText(s))], { type: "application/zip" }))); return seen.get(s.id); },
+  // Fayl to'g'ridan-to'g'ri omborga boradi, keyin server uning yetib kelganini tekshiradi
+  async upload(file, lid, progress) {
+    const again = () => { throw new Error(uz("Sessiya tugagan. Sahifani yangilab, qayta kiring.")); };
+    const p = await ask("upload", { lid, name: file.name, size: file.size }) || again();
+    await new Promise((ok, no) => {
+      const x = new XMLHttpRequest();
+      x.open("PUT", p.put); x.setRequestHeader("Content-Type", p.type);
+      x.upload.onprogress = e => e.lengthComputable && progress(e.loaded / e.total);
+      x.onload = () => x.status < 300 ? ok() : no(new Error(uz("Fayl yuklanmadi. Qayta urinib ko'ring yoki havolasini qo'ying.")));
+      x.onerror = () => no(new Error(uz("Fayl yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.")));
+      x.send(file);
+    });
+    const { file: f } = await ask("uploaded", { id: p.id }) || again();
+    seen.set(f.id, URL.createObjectURL(file));
+    return f;
+  },
+  // Boshqa qurilmadagi o'zgarish: har daqiqada va sahifaga qaytilganda
+  onOther(f) { const go = () => document.hidden || !tk.get() || f(); setInterval(go, 6e4); document.addEventListener("visibilitychange", go); },
 };
 
 // ---- demo ----
@@ -99,4 +143,4 @@ const local = {
   async reset() { mem = seed(Date.now()); persist(); blobs.clear(); await files("readwrite", o => o.clear()); },
   onOther(f) { addEventListener("storage", e => e.key === KEY && f()); },
 };
-export const api = DEMO ? local : remote;
+export const api = LIVE ? cloud : DEMO ? local : remote;

@@ -75,7 +75,18 @@ Internetga chiqarganda HTTPS majburiy, aks holda kirish ishlamaydi. Nginx ortida
 
 Settings, Pages bo‘limida «Deploy from a branch», branch va `/ (root)` papkasi tanlanadi.
 
-Pages’da server yo‘q, shuning uchun u yerda faqat namuna ishlaydi: ikkala tomon bitta brauzerda bir-birini ko‘radi, boshqa qurilmada ko‘rmaydi. Haqiqiy o‘quvchi bilan ishlash uchun `server.js` kerak.
+## Umumiy baza (Supabase)
+
+GitHub Pages’da server yo‘q, shuning uchun o‘quvchilar, natijalar va fayllar Supabase’da saqlanadi. `public/config.js` dagi `CLOUD` bo‘sh bo‘lsa, `/oquvchi/` va `/oqituvchi/` namuna rejimida ishlaydi.
+
+- `supabase/kurs.src.js`: server qismi. Darslarning ochilishi shu yerda `public/engine.js` bilan tekshiriladi.
+- `npm run bulut`: uni bitta faylga yig‘adi, `supabase/functions/kurs/index.js`. Dars, test yoki qoida o‘zgarsa, qayta yig‘ib, Supabase’ga qayta joylang.
+- Function sozlamasi: nomi `kurs`, «Verify JWT» o‘chirilgan, chunki kirishni funksiyaning o‘zi tekshiradi.
+- Maxfiy qiymat: `SETUP_CODE`, kamida 8 belgi. O‘qituvchi birinchi kirishda shu kod bilan o‘z parolini qo‘yadi, keyin kod ishlamaydi. Parol unutilsa, `SETUP_CODE` ni almashtiring.
+- Jadval va fayl ombori birinchi so‘rovda o‘zi yaratiladi.
+- Bepul tarif chegarasi: bitta fayl 50 MB, jami 1 GB. Bir hafta hech kim kirmasa, loyiha to‘xtaydi va uni Supabase sahifasida qayta yoqish kerak.
+
+Kodlarni, `SETUP_CODE` ni va Supabase kalitlarini repozitoriyga yozmang.
 
 ## Demo
 
@@ -84,7 +95,7 @@ Pages’da server yo‘q, shuning uchun u yerda faqat namuna ishlaydi: ikkala to
 ## Tuzilishi
 
 - `public/engine.js`: ochilish tartibi, XP, daraja, nishon va ruxsatlar. Server ham, demo ham shuni ishlatadi.
-- `server.js`: kirish, sessiya, fayl yuklash, skill zip va SQLite baza.
+- `server.js`: Supabase’siz, o‘z serveringizda ishlatish uchun. Kirish, sessiya, fayl yuklash, skill zip va SQLite baza.
 - `public/app.js`, `styles.css`, `art.js`: interfeys.
 - `npm test`: qoidalar va server testlari.
 - `npm run reja`: dars matni o‘zgargach, `docs/REJA.md` va `docs/DARSLAR.md` ni yangilaydi.

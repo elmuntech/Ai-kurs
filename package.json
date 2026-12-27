@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "reja": "node scripts/reja.js"
+    "reja": "node scripts/reja.js",
+    "bulut": "npx -y esbuild@0.25.12 supabase/kurs.src.js --bundle --format=esm --platform=neutral --charset=utf8 --external:npm:* --external:node:* --outfile=supabase/functions/kurs/index.js"
   }
 }
