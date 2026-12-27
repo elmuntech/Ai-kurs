@@ -2,7 +2,7 @@
 import { act, view, canUpload } from "./engine.js";
 import { LESSONS, uz } from "./curriculum.js";
 import { art } from "./art.js";
-import { CLOUD } from "./config.js";
+import { CLOUD, GATE } from "./config.js";
 import { skillText } from "./skills.js";
 import { zip } from "./zip.js";
 
@@ -38,6 +38,9 @@ const remote = {
     x.send(file);
   }),
 };
+
+// Namuna faqat kirish orqali ochiladi: public/ papkasining o'zi bosh sahifaga qaytaradi
+if (!SIDE && /\/public\/(index\.html)?$/.test(location.pathname)) location.replace("../");
 
 // ---- umumiy baza ----
 const TK = "kurs-kirish-" + SIDE, seen = new Map(); // seen: shu oynada yuklangan fayllar, skill zip'lari
@@ -79,7 +82,13 @@ const cloud = {
 };
 
 // ---- demo ----
-const KEY = "ai-kurs-demo-2", blobs = new Map();
+const KEY = "ai-kurs-demo-3", blobs = new Map();
+async function gate(side, login, pass) {
+  const e = new TextEncoder(), g = GATE[side], hex = s => Uint8Array.from(s.match(/../g), x => parseInt(x, 16));
+  const k = await crypto.subtle.importKey("raw", e.encode(login + ":" + pass), "PBKDF2", false, ["deriveBits"]);
+  const b = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: hex(g.salt), iterations: 600000 }, k, 256);
+  return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, "0")).join("") === g.hash;
+}
 // Yuklangan fayllar shu brauzerning IndexedDB xotirasida turadi, shunda ikkinchi oynada ham ko'rinadi
 let idb;
 const files = (mode, f) => new Promise(ok => {
@@ -92,7 +101,7 @@ let mem = {};
 function seed(now) {
   const m = {}, put = (k, i, o) => { m[k + "/" + i] = o; }, DAY = 864e5, cur = 21, sid = "dilnoza";
   put("student", sid, { id: sid, name: "Dilnoza Karimova", goal: 3, at: now - 47 * DAY });
-  put("student", "yangi", { id: "yangi", name: "Sardor Rahimov", at: now });
+  put("student", "yangi", { id: "yangi", name: uz("Yangi o'quvchi"), at: now });
   for (const L of LESSONS.slice(0, cur - 1)) {
     const at = now - Math.round(((cur - L.id) * 2.3 - 1.6) * DAY), status = L.id === 19 ? "back" : L.id === 20 ? "wait" : "ok", fid = "namuna" + L.id;
     put("file", fid, { id: fid, sid, lid: L.id, name: `${L.id}-dars-natija.png`, type: "image/png", size: 412000 + L.id * 9100 });
@@ -116,19 +125,39 @@ const store = { get: (k, i) => mem[k + "/" + i], put: (k, i, o) => { mem[k + "/"
   del: (k, i) => { delete mem[k + "/" + i]; persist(); },
   all: k => Object.keys(mem).filter(x => x.startsWith(k + "/")).map(x => mem[x]) };
 const local = {
-  as: { teacher: "teacher", student: "yangi" }[SIDE] || "dilnoza",
-  people: () => store.all("student").filter(s => !s.archived),
+  as: SIDE ? tk.get() : "dilnoza",
+  async login(b) {
+    sync();
+    const pass = String(b.password || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), login = String(b.login || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+    let id = "";
+    if (SIDE === "teacher") id = await gate("teacher", "teacher", pass) ? "teacher" : "";
+    else {
+      // O'qituvchi shu brauzerda qo'shgan o'quvchi yoki umumiy o'quvchi kirishi
+      id = store.all("student").find(s => !s.archived && s.code && s.login === login && s.code.replace("-", "") === pass)?.id
+        || (!store.get("student", "yangi")?.code && await gate("student", login, pass) ? "yangi" : "");
+    }
+    if (!id) throw new Error(uz(SIDE === "teacher" ? "Parol to'g'ri kelmadi. Qayta yozing." : "Login yoki parol to'g'ri kelmadi. Qayta yozing."));
+    this.as = id; tk.set(id);
+    return this.state();
+  },
+  async logout() { this.as = ""; tk.set(""); },
   user() { return this.as === "teacher" ? { role: "teacher" } : { role: "student", id: this.as }; },
   async state() {
+    if (SIDE && (!this.as || (this.as === "teacher") !== (SIDE === "teacher"))) return null;
     sync();
-    if (this.as !== "teacher" && (!store.get("student", this.as) || store.get("student", this.as).archived)) this.as = SIDE === "student" && this.people()[0]?.id || "teacher";
+    if (this.as !== "teacher" && (!store.get("student", this.as) || store.get("student", this.as).archived)) { if (SIDE) { await this.logout(); return null; } this.as = "teacher"; }
     for (const f of store.all("file")) if (!f.id.startsWith("namuna") && !blobs.has(f.id)) { const b = await files("readonly", o => o.get(f.id)); if (b) blobs.set(f.id, URL.createObjectURL(b)); }
     return structuredClone(view(store, this.user(), Date.now()));
   },
   async act(action, a) {
     sync();
     const ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", c = () => Array.from({ length: 4 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join("");
-    const r = act(store, this.user(), action, a, { now: Date.now(), id: () => "s" + Date.now(), code: () => c() + "-" + c(), hash: () => "" });
+    const r = act(store, this.user(), action, a, { now: Date.now(), id: () => "s" + Date.now(), code: () => c() + "-" + c(), hash: x => x });
+    if (r?.code) {
+      const s = store.all("student").find(x => x.code === r.code), base = s.name.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "oquvchi";
+      let login = s.login || base; for (let i = 2; !s.login && store.all("student").some(x => x.login === login); i++) login = base + i;
+      store.put("student", s.id, { ...s, login }); r.login = login;
+    }
     return { result: r?.code ? r : null, state: await this.state() };
   },
   // Demoda fayl shu brauzerda qoladi, hech qayerga yuborilmaydi

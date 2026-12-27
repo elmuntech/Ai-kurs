@@ -5,8 +5,8 @@ Noldan AI video mutaxassisligigacha: 3 oy, 10 bosqich, 30 ta dars. O‘quvchi da
 | | Havola |
 |---|---|
 | **Bosh sahifa** | https://elmuntech.github.io/Ai-kurs/ |
-| **O‘quvchi tomoni** | https://elmuntech.github.io/Ai-kurs/oquvchi/ |
-| **O‘qituvchi tomoni** | https://elmuntech.github.io/Ai-kurs/oqituvchi/ |
+| **O‘quvchi kabineti** (login va parol) | https://elmuntech.github.io/Ai-kurs/oquvchi/ |
+| **O‘qituvchi kabineti** (maxsus parol) | https://elmuntech.github.io/Ai-kurs/oqituvchi/ |
 
 ![O‘quvchi bosh sahifasi](docs/rasm/oquvchi.jpg)
 
@@ -75,7 +75,13 @@ Internetga chiqarganda HTTPS majburiy, aks holda kirish ishlamaydi. Nginx ortida
 
 Settings, Pages bo‘limida «Deploy from a branch», branch va `/ (root)` papkasi tanlanadi.
 
-## Umumiy baza (Supabase)
+### Kirish
+
+Parollar repozitoriyda yo‘q, `public/config.js` da faqat ularning xeshi turadi. Yangi parol: `npm run parol`, keyin `config.js` ni GitHub’ga yuklang. Parol faqat terminalda ko‘rinadi.
+
+Bu sinov rejimi: natijalar kirilgan brauzerda saqlanadi, boshqa qurilmaga o‘tmaydi. Repozitoriy ochiq bo‘lgani uchun dars matnlari va test javoblari maxfiy emas.
+
+## Keyingi qadam: umumiy baza (Supabase, hali ulanmagan)
 
 GitHub Pages’da server yo‘q, shuning uchun o‘quvchilar, natijalar va fayllar Supabase’da saqlanadi. `public/config.js` dagi `CLOUD` bo‘sh bo‘lsa, `/oquvchi/` va `/oqituvchi/` namuna rejimida ishlaydi.
 
