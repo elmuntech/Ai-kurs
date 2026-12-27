@@ -1,9 +1,12 @@
-# AI videografiya kursi
+# AI video kursi
 
-6 oylik kurs platformasi: 24 hafta, 72 dars. O‘quvchi darslarni tartib bilan o‘tadi va vazifa topshiradi, o‘qituvchi tekshiradi.
+3 oylik kurs platformasi: 10 bosqich, 30 dars. 1-2 kishini noldan AI video mutaxassisligiga olib chiqadi. O‘quvchi ishini yuklamasa, keyingi dars ochilmaydi.
 
-- To‘liq o‘quv reja: [docs/REJA.md](docs/REJA.md)
+- To‘liq reja va obuna xarajati: [docs/REJA.md](docs/REJA.md)
 - Dars matnlari: `public/curriculum.js`
+- Prompt qoidalari va konstruktor: `public/prompts.js`
+- Tayyor Claude skilllari: `public/skills.js`
+- Obunalar va narxlar: `public/tools.js`
 - Metodika: `public/method.js`
 
 ## Ishga tushirish
@@ -21,20 +24,24 @@ Parol berilmasa, birinchi ishga tushishda tasodifiy parol yaratilib, terminalda 
 |---|---|
 | `TEACHER_PASSWORD` | O‘qituvchi paroli |
 | `PORT` | Port, odatda 3000 |
-| `DB_PATH` | Baza fayli, odatda `data/kurs.db`. Undan muntazam nusxa oling |
+| `DB_PATH` | Baza fayli, odatda `data/kurs.db` |
+| `FILES_DIR` | O‘quvchi yuklagan fayllar, odatda `data/files` |
+| `MAX_UPLOAD_MB` | Bitta fayl chegarasi, odatda 300 |
+| `QUOTA_GB` | Bitta o‘quvchiga joy, odatda 5 |
 | `TRUST_PROXY=1` | Server nginx yoki Caddy ortida tursa |
 | `INSECURE_COOKIE=1` | Faqat HTTPS bo‘lmagan mahalliy sinov uchun |
 
-Internetga chiqarganda HTTPS majburiy, aks holda kirish ishlamaydi.
+Internetga chiqarganda HTTPS majburiy, aks holda kirish ishlamaydi. Nginx ortida `client_max_body_size` ni ham 300 MB qiling.
+`data/` papkasidan (baza va fayllar) muntazam nusxa oling. Topshirishdan oldin olib tashlangan fayllar serverdan o‘chiriladi.
 
 ## Demo
 
-`public/` papkasi oddiy statik sayt sifatida ochilsa, namuna ma’lumotli demo ishlaydi. Unda hamma narsa faqat shu brauzerda saqlanadi.
+`public/` papkasi oddiy statik sayt sifatida ochilsa, namuna ma’lumotli demo ishlaydi. Natijalar faqat shu brauzerda saqlanadi, yuklangan fayllar hech qayerga yuborilmaydi va sahifa yangilanguncha ko‘rinadi.
 
 ## Tuzilishi
 
 - `public/engine.js`: ochilish tartibi, XP, daraja, nishon va ruxsatlar. Server ham, demo ham shuni ishlatadi.
-- `server.js`: kirish, sessiya va SQLite baza.
+- `server.js`: kirish, sessiya, fayl yuklash, skill zip va SQLite baza.
 - `public/app.js`, `styles.css`, `art.js`: interfeys.
 - `npm test`: qoidalar va server testlari.
 - `npm run reja`: dars matni o‘zgargach, `docs/REJA.md` ni yangilaydi.

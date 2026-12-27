@@ -1,62 +1,72 @@
 // docs/REJA.md ni dars ma'lumotlaridan yasaydi.
 import { writeFileSync } from "node:fs";
-import { MONTHS, uz } from "../public/curriculum.js";
+import { STAGES, uz } from "../public/curriculum.js";
 import { METHOD as M } from "../public/method.js";
-const li = a => a.map(([t, d]) => `- **${t}.** ${d}`).join("\n");
-const cell = s => s.replace(/\|/g, "/");
-writeFileSync(new URL("../docs/REJA.md", import.meta.url), uz(`# AI videografiya kursi: 6 oylik reja
+import { TOOLS, SKIP, TOTAL_COST, PRICE_DATE } from "../public/tools.js";
+import { SKILLS } from "../public/skills.js";
 
-> Bu fayl \`npm run reja\` bilan yasaladi. O'zgartirish uchun \`public/curriculum.js\` va \`public/method.js\` ni tahrirlang.
+const li = a => a.map(([t, d]) => `- **${t}.** ${d}`).join("\n");
+const row = a => `| ${a.map(x => String(x).replaceAll("|", "/")).join(" | ")} |`;
+const table = (head, rows) => [row(head), row(head.map(() => "---")), ...rows.map(row)].join("\n");
+
+const text = `# AI video kursi: 3 oylik reja
+
+> Bu fayl \`npm run reja\` bilan yasaladi. O'zgartirish uchun \`public/\` ichidagi \`curriculum.js\`, \`method.js\`, \`tools.js\` va \`skills.js\` ni tahrirlang.
 
 **Kim uchun.** ${M.who}
 
 **Natija.** ${M.result}
 
-**Hajmi.** 24 hafta, haftasiga 3 dars, jami 72 dars. Har dars 90 daqiqa, uyda haftasiga 3 soatgacha.
+**Hajmi.** 12 hafta, 10 bosqich, 30 dars. Haftasiga 3 dars, bitta uchrashuv 90 daqiqa. Oxirgi bosqichga film uchun 3 hafta beriladi.
 
-## Oylar
+## Bosqichlar
 
-| Oy | Mavzu | Maqsad | Oy loyihasi |
-|---|---|---|---|
-${MONTHS.map(m => `| ${m.n} | ${m.name} | ${m.goal} | ${m.project} |`).join("\n")}
+${table(["Bosqich", "Vaqti", "Maqsad", "Boss vazifa"], STAGES.map(s => [`${s.n}. ${s.name}`, s.weeks, s.goal, s.project]))}
+
+## Obunalar: nima, qachon, qancha
+
+${table(["Vosita", "Narxi, oyiga", "Qachon olinadi", "Kursda necha oy", "Ungacha bepul"], TOOLS.map(t => [t.name, t.price ? "$" + t.price : "bepul", t.from + "-dars", t.pays || "-", t.free]))}
+
+Bitta o'quvchiga butun kurs: taxminan **$${Math.round(TOTAL_COST)}**. Narxlar AQSH uchun, ${PRICE_DATE} da tekshirilgan, O'zbekistonda farq qilishi mumkin.
+
+Olmaslik kerak: ${SKIP.map(([t, d]) => `${t} (${d.slice(0, -1)})`).join("; ")}.
+
+## O'quvchiga beriladigan skilllar
+
+${table(["Skill", "Ochiladi", "Nima qiladi"], SKILLS.map(s => [s.name, s.from + "-dars", s.what]))}
 
 ## Tamoyillar
 
 ${li(M.principles)}
 
-## 90 daqiqalik dars
+## Bitta uchrashuv, 90 daqiqa
 
 ${M.lesson.map(([t, m]) => `- ${m} daqiqa: ${t}`).join("\n")}
-
-## Hafta
-
-${li(M.week)}
-
-## Baholash
-
-${li(M.grading)}
 
 ## Gamifikatsiya
 
 ${li(M.game)}
 
-## Vositalar
+## Baholash
 
-| Oy | Vosita | Xarajat |
-|---|---|---|
-${M.tools.map(t => `| ${t.join(" | ")} |`).join("\n")}
-
-Tekshirilgan sana: 2026-yil 27-dekabr. Manbalar: [Claude ishlaydigan davlatlar](https://support.claude.com/en/articles/8461763-supported-countries), [Claude narxlari](https://claude.com/pricing), [Google Flow ishlaydigan davlatlar](https://support.google.com/flow/answer/16353544), [ElevenLabs o'zbekcha ovoz](https://elevenlabs.io/text-to-speech/uzbek), [Sora yopilishi](https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app).
+${li(M.grading)}
 
 ## Majburiy qoidalar
 
 ${M.rules.map(r => "- " + r).join("\n")}
 
-${MONTHS.map(m => `## ${m.n}-oy. ${m.name}
+## Darslar
 
-${m.weeks.map(w => `### ${w.n}-hafta. ${w.name}
+${STAGES.map(s => `### ${s.n}-bosqich. ${s.name}\n\n${table(["Dars", "Mavzu", "Vosita", "Nima yuklanadi"], s.lessons.map(l => [l.id, l.title, l.tool, l.task]))}`).join("\n\n")}
 
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-${w.lessons.map(l => `| ${l.id} | ${l.title} | ${l.tool} | ${cell(l.task)} |`).join("\n")}`).join("\n\n")}`).join("\n\n")}
-`));
+## Manbalar
+
+- [Claude narxlari](https://claude.com/pricing)
+- [Claude'ga skill yuklash](https://support.claude.com/en/articles/12512180)
+- [Google Flow kreditlari](https://support.google.com/flow/answer/16526234)
+- [Google Flow ishlaydigan davlatlar](https://support.google.com/flow/answer/16353544)
+- [Higgsfield narxlari](https://higgsfield.ai/blog/higgsfield-pricing-explained)
+- [ElevenLabs narxlari](https://elevenlabs.io/pricing)
+- [Make narxlari](https://www.make.com/en/pricing)
+`;
+writeFileSync(new URL("../docs/REJA.md", import.meta.url), uz(text));

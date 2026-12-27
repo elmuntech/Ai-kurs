@@ -1,283 +1,189 @@
-# AI videografiya kursi: 6 oylik reja
+# AI video kursi: 3 oylik reja
 
-> Bu fayl `npm run reja` bilan yasaladi. O‘zgartirish uchun `public/curriculum.js` va `public/method.js` ni tahrirlang.
+> Bu fayl `npm run reja` bilan yasaladi. O‘zgartirish uchun `public/` ichidagi `curriculum.js`, `method.js`, `tools.js` va `skills.js` ni tahrirlang.
 
-**Kim uchun.** Kompyuterni oddiy darajada ishlatadigan, AI bilan hali ishlamagan, videografiyani o‘rganmoqchi bo‘lgan odam. Kod yozish o‘rgatilmaydi.
+**Kim uchun.** Kompyuterni oddiy darajada ishlatadigan, AI bilan ishlamagan, AI video orqali karyera qurmoqchi bo‘lgan 1-2 kishi. Kod ham, kamera bilan syomka ham o‘rgatilmaydi.
 
-**Natija.** 6 oydan keyin o‘quvchi Claude’da o‘z ish tizimini qurgan, telefon va AI bilan video qila oladigan, portfoliosida 6 ta loyihasi va bitta haqiqiy mijoz ishi bor mutaxassis bo‘ladi.
+**Natija.** 3 oydan keyin o‘quvchi istalgan AI vositaga aniq prompt yozadi, rasm, video, ovoz va montajni o‘zi qiladi, portfoliosida 5 ta ish, 1 ta qisqa film va narxi hisoblangan 3 ta paketi bo‘ladi.
 
-**Hajmi.** 24 hafta, haftasiga 3 dars, jami 72 dars. Har dars 90 daqiqa, uyda haftasiga 3 soatgacha.
+**Hajmi.** 12 hafta, 10 bosqich, 30 dars. Haftasiga 3 dars, bitta uchrashuv 90 daqiqa. Oxirgi bosqichga film uchun 3 hafta beriladi.
 
-## Oylar
+## Bosqichlar
 
-| Oy | Mavzu | Maqsad | Oy loyihasi |
-|---|---|---|---|
-| 1 | Poydevor | Kompyuterdan qo‘rqmaslik, Claude bilan bemalol gaplashish va birinchi videoni olish. | AI ssenariysi bilan 30 soniyalik video |
-| 2 | Claude ustasi | Loyiha, artefakt, skill va konnektorlar bilan Claude’ni shaxsiy yordamchingizga aylantirish. | Kontent shtabi: Claude’dagi ish tizimingiz |
-| 3 | Kamera va montaj | Telefon bilan professional ko‘rinadigan kadr olish va uni ritm bilan yig‘ish. | 45-60 soniyalik hikoya video |
-| 4 | AI rasm va ovoz | AI bilan kadr, muqova va ovoz yaratish, uslub va qahramonni bir xil saqlash. | AI animatik: rasm va ovozdan video |
-| 5 | AI video | AI bilan harakatlanuvchi kadr yaratish va haqiqiy syomka bilan birlashtirish. | 60 soniyalik AI film |
-| 6 | Kasb va pul | Jarayonni tezlatish, mijoz bilan ishlash va diplom loyihasini himoya qilish. | Haqiqiy mijoz uchun diplom loyihasi |
+| Bosqich | Vaqti | Maqsad | Boss vazifa |
+| --- | --- | --- | --- |
+| 1. Start | 1-hafta | Ish joyini tartibga solish va Claude bilan bemalol gaplashish. | 3 oylik shaxsiy reja |
+| 2. Prompt asoslari | 2-hafta | Nima xohlayotganingizni AI ga aniq aytish. | Prompt dueli: oldin va keyin |
+| 3. Prompt ustasi | 3-hafta | Katta ishni bo‘laklab qildirish va natijani tekshirish. | 10 promptli shaxsiy kutubxona |
+| 4. Claude studiyasi | 4-hafta | Loyiha, konnektor, artefakt va skill bilan o‘z ish tizimini qurish. | O‘zingiz yaratgan birinchi skill |
+| 5. Bozor va ssenariy | 5-hafta | Raqobatchilarni o‘rganib, odam to‘xtaydigan ssenariy yozish. | 7 kunlik kontent reja va 3 ssenariy |
+| 6. AI rasm | 6-hafta | So‘z bilan kadr yaratish, uslub va qahramonni bir xil saqlash. | 8 kadrli AI raskadrovka |
+| 7. AI video: Veo | 7-hafta | Kadrni jonlantirish va kadrlarni bir-biriga ulash. | 20-30 soniyalik uzluksiz sahna |
+| 8. Ovoz va montaj | 8-hafta | Tirik ovoz, ritm va subtitr bilan tayyor Reels yig‘ish. | 30-45 soniyalik tayyor Reels |
+| 9. Video turlari | 9-hafta | Buyurtmachilar so‘raydigan turli videolarni qila olish. | 3 xil turdagi video |
+| 10. Kino va karyera | 10-12-hafta | O‘z filmi, kanali va birinchi mijozi bilan bozorga chiqish. | 60-90 soniyalik film va himoya |
+
+## Obunalar: nima, qachon, qancha
+
+| Vosita | Narxi, oyiga | Qachon olinadi | Kursda necha oy | Ungacha bepul |
+| --- | --- | --- | --- | --- |
+| Claude Pro | $20 | 11-dars | 3 | 1-10-darslar bepul tarifda o‘tadi. |
+| Google AI Pro | $19.99 | 19-dars | 2 | 16-18-darslar bepul limitda. Flow’da har kuni 50 bepul kredit bor. |
+| ElevenLabs Starter | $6 | 22-dars | 2 | Sinov uchun bepul kredit yetadi, lekin unda tijorat huquqi yo‘q. |
+| Higgsfield Starter | $19 | 25-dars | 1 | Kerak bo‘lgan haftadan oldin olmang. |
+| CapCut | bepul | 23-dars | - | Bepul versiya kurs uchun yetadi. |
+| Make va Telegram bot | bepul | 28-dars | - | Bepul tarifda oyiga 1 000 kredit va 2 ta faol ssenariy. |
+
+Bitta o‘quvchiga butun kurs: taxminan **$131**. Narxlar AQSH uchun, 27.12.2026 da tekshirilgan, O‘zbekistonda farq qilishi mumkin.
+
+Olmaslik kerak: Kling, Seedance (Higgsfield ichida bor); Midjourney (Nano Banana Google obunasiga kiradi); Suno (Musiqani ElevenLabs’da yaratamiz); HeyGen (Avatar kerak bo‘lsa, avval bepul tarifida sinang); Yillik tariflar (Vositalar tez o‘zgaradi, faqat oylik oling).
+
+## O‘quvchiga beriladigan skilllar
+
+| Skill | Ochiladi | Nima qiladi |
+| --- | --- | --- |
+| Prompt ustasi | 11-dars | Oddiy promptni kuchli promptga aylantiradi. |
+| Video tekshiruvchi | 11-dars | Ssenariy yoki videoni topshirishdan oldin tekshiradi. |
+| Raqobat tahlili | 13-dars | Raqobatchi videolar jadvalidan qonuniyat chiqaradi. |
+| Ssenariy ustasi | 14-dars | Qisqa video ssenariysini jadval qilib yozadi. |
+| Kadr prompti | 16-dars | Sahnadan Nano Banana uchun inglizcha rasm prompti yozadi. |
+| Raskadrovka | 18-dars | Ssenariyni kadrma-kadr rejaga va promptlarga aylantiradi. |
+| Veo prompti | 19-dars | Kadrdan Veo uchun inglizcha video prompti yozadi. |
+| Ovoz matni | 22-dars | Matnni AI ovoz to‘g‘ri o‘qiydigan qiladi. |
+| Operator topshirig‘i | 26-dars | Operator uchun bir sahifalik kadrlar ro‘yxatini tuzadi. |
+| Mijoz taklifi | 29-dars | Biznesga halol murojaat va bir sahifali taklif yozadi. |
 
 ## Tamoyillar
 
-- **Har darsda bitta natija.** O‘quvchi darsdan bilim bilan emas, tayyor narsa bilan chiqadi: papka, prompt, kadr, video.
-- **Avval ko‘radi, keyin birga, keyin o‘zi.** O‘qituvchi ko‘rsatadi, guruh takrorlaydi, so‘ng har kim o‘z mavzusida qiladi.
-- **Vosita emas, usul.** AI vositalari har oy o‘zgaradi. Kadr, hikoya va to‘g‘ri topshiriq berish esa qoladi.
-- **AI yordamchi, rejissyor siz.** Tanlash, tekshirish va javobgarlik doim odamda. Har oyda halollik qoidasi takrorlanadi.
-- **Har oy avvalgisining ustiga quriladi.** 1-oy ssenariysi 3-oyda raskadrovkaga, 4-oyda animatikka, 5-oyda filmga aylanadi.
+- **Prompt kursning umurtqasi.** 2 va 3-bosqich to‘liq promptga bag‘ishlangan. Keyin har vosita shu qoidalarning yangi qo‘llanishi bo‘ladi.
+- **Yuklanmagan ish bajarilmagan ish.** Fayl yoki havola yuklanmasa, keyingi dars ochilmaydi. Boss qabul qilinmasa, keyingi bosqich ochilmaydi.
+- **Avval bepul, keyin pullik.** Obuna faqat kerak bo‘lgan darsda olinadi. Undan oldin platforma «hali olmang» deydi.
+- **Biz qurol beramiz.** 10 ta tayyor skill, prompt konstruktori va har darsda tayyor prompt. O‘quvchi noldan qidirmaydi.
+- **Har bosqich oldingisining ustiga quriladi.** Ssenariy raskadrovkaga, raskadrovka sahnaga, sahna tayyor Reels’ga, tajriba filmga aylanadi.
+- **Syomkani operator qiladi.** O‘quvchi operatorga aniq topshiriq yozishni va uning materialini AI bilan boyitishni o‘rganadi.
 
-## 90 daqiqalik dars
+## Bitta uchrashuv, 90 daqiqa
 
-- 10 daqiqa: Takror va uy ishi
-- 15 daqiqa: Yangi tushuncha, sodda o‘xshatish bilan
+- 10 daqiqa: Oldingi ishni birga ko‘rish
+- 10 daqiqa: Yangi tushuncha, o‘xshatish bilan
 - 25 daqiqa: O‘qituvchi bilan birga bajarish
-- 30 daqiqa: O‘z mavzusida mustaqil ish
-- 10 daqiqa: 2-3 ishni ko‘rish va xulosa
-
-## Hafta
-
-- **1-dars.** Yangi tushuncha
-- **2-dars.** Shu tushunchada ko‘nikma
-- **3-dars.** Kichik amaliy ish
-- **Uyda.** Haftasiga jami 3 soatgacha vazifa
-
-## Baholash
-
-- **1 yulduz.** Vazifa bajarilgan, mezonlarning asosiy qismi bor
-- **2 yulduz.** Hamma mezon bajarilgan
-- **3 yulduz.** Hamma mezon bajarilgan va o‘quvchi o‘zidan nimadir qo‘shgan
-- **Qaytarildi.** Mezon yetishmaydi. O‘qituvchi aniq nimani tuzatishni yozadi, ball kamaymaydi
+- 35 daqiqa: O‘quvchi o‘zi qiladi
+- 10 daqiqa: Ishni yuklash va xulosa
 
 ## Gamifikatsiya
 
-- **Darvoza.** Vazifa topshirilsa, keyingi dars darhol ochiladi. Oy loyihasini esa o‘qituvchi qabul qilishi kerak.
-- **XP.** Amaliyot 20, testdagi har to‘g‘ri javob 10, qabul qilingan ish 60-100, oy loyihasi yana 100.
-- **Darajalar.** Tomoshabin, Yordamchi, Operator, Montajchi, Rejissyor, Prodyuser.
-- **Haftalik ritm.** Kunlik emas, haftalik: haftada 2 ta vazifa ritmni saqlaydi. Ishlaydigan odam uchun shu adolatli.
-- **Nishonlar.** 12 ta: har oy loyihasi uchun bittadan va odatlar uchun 6 ta.
-- **Guruh.** O‘rin talashish yo‘q. Kim qaysi darsda ekani ko‘rinadi, orqada qolgan uyaltirilmaydi.
+- **Darvoza.** Ish yuklanishi bilan keyingi dars ochiladi. Bosqichning 3-darsi boss: uni o‘qituvchi qabul qilishi kerak.
+- **XP.** Amaliyot 20, testdagi har to‘g‘ri javob 10, qabul qilingan ish 40, har yulduz 10, boss yana 100.
+- **Darajalar.** Boshlovchi, Prompt shogirdi, Prompt ustasi, Kadr ustasi, AI rejissyor, AI prodyuser.
+- **Sovg‘a: skill kartalari.** 10 ta tayyor skill kerakli darsda ochiladi. Bu bezak emas, o‘quvchi ishida ishlatadigan haqiqiy qurol.
+- **Haftalik va’da.** O‘quvchi haftasiga 2, 3 yoki 4 dars va’da qiladi. Ritm uchun haftada bitta ish yetadi.
+- **Zaxira hafta.** 2 ta bo‘sh hafta ritmni uzmaydi. Kasallik yoki safar uchun.
+- **Nishonlar.** 16 ta: har boss uchun bittadan va odatlar uchun 6 ta.
 
-## Vositalar
+## Baholash
 
-| Oy | Vosita | Xarajat |
-|---|---|---|
-| 1-2 | Claude, Google Drive | Bepul tarifdan boshlasa bo‘ladi. Limit tez tugasa, Claude Pro oyiga 20 dollar. |
-| 3 | Telefon, CapCut, petlichka mikrofon | Mikrofonni 3-4 kishi navbat bilan ishlatsa ham bo‘ladi. |
-| 4 | Google Flow yoki Gemini, Adobe Express, ElevenLabs | Avval bepul limit. O‘zbekcha talaffuzni oldindan sinab ko‘ring. |
-| 5 | Google Flow yoki Kling, CapCut | Eng ko‘p xarajat shu oyda. Har o‘quvchiga kredit byudjeti belgilanadi. |
-| 6 | Yuqoridagilarning hammasi | Yangi vosita shart emas. |
-
-Tekshirilgan sana: 2026-yil 27-dekabr. Manbalar: [Claude ishlaydigan davlatlar](https://support.claude.com/en/articles/8461763-supported-countries), [Claude narxlari](https://claude.com/pricing), [Google Flow ishlaydigan davlatlar](https://support.google.com/flow/answer/16353544), [ElevenLabs o‘zbekcha ovoz](https://elevenlabs.io/text-to-speech/uzbek), [Sora yopilishi](https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app).
+- **1 yulduz.** Mezonlarning asosiy qismi bajarilgan
+- **2 yulduz.** Hamma mezon bajarilgan
+- **3 yulduz.** Hamma mezon bajarilgan va o‘quvchi o‘zidan nimadir qo‘shgan
+- **Qaytarildi.** Mezon yetishmaydi. Aniq bitta-ikkita tuzatish yoziladi, ball kamaymaydi
 
 ## Majburiy qoidalar
 
-- Claude va Google Flow 18 yoshdan boshlab ishlatiladi. Guruhga 18 yoshga to‘lmaganlar kirsa, bu vositalarni o‘qituvchi o‘zi ko‘rsatadi.
-- Haqiqiy odamning yuzi yoki ovozi faqat uning roziligi bilan ishlatiladi.
-- Soxta mijoz fikri, soxta hujjat va soxta natija taqiqlanadi.
-- Har oy boshida o‘qituvchi o‘sha oy vositalarining narxi va ishlashini tekshiradi. Vosita yopilsa, faqat nomi almashadi, dars mazmuni qoladi.
-- 24 o‘quv haftasi 6 oyga 2 hafta zaxira bilan sig‘adi: bayram va orqada qolganlar uchun.
+- Boss ishini 24 soat ichida tekshiring: o‘quvchi shu javobni kutib turadi.
+- Claude va Google Flow’dan foydalanish uchun 18 yosh to‘lgan bo‘lishi kerak.
+- Haqiqiy odamning yuzi yoki ovozi faqat yozma roziligi bilan ishlatiladi.
+- Soxta mijoz fikri, soxta natija va kafolat taqiqlanadi. AI ishlatilgani ochiq aytiladi.
+- Yangi o‘quvchi boshlashidan oldin obuna narxlarini tekshirib, public/tools.js ni yangilang.
+- Operator kuni 50-100 dollar. U kurs xarajatiga kirmaydi: haqiqiy buyurtmada mijoz narxiga qo‘shiladi.
 
-## 1-oy. Poydevor
+## Darslar
 
-### 1-hafta. Kompyuter bilan do‘stlashamiz
+### 1-bosqich. Start
 
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 1 | Fayl, papka va tartib | Kompyuter | AI-kurs papkangiz ochiq turgan holatda ekran rasmini oling. Rasmda 4 ta papka ko‘rinib tursin. Rasmni Google Drive yoki Telegram orqali yuklab, havolasini yuboring. |
-| 2 | Brauzer, akkaunt va parol | Chrome, Google | Ikki bosqichli tasdiqlash yoqilganini yozing va xatcho‘plar panelingiz ko‘ringan ekran rasmini yuboring. Diqqat: parolning o‘zini hech qachon hech kimga yubormang, o‘qituvchiga ham. |
-| 3 | Ish joyingizni tayyorlaymiz | Google Drive, Telegram | Drive’dagi AI-kurs papkangizga havola oling va shu yerga yuboring. Havola boshqa qurilmada ham ochilishi kerak. |
+| Dars | Mavzu | Vosita | Nima yuklanadi |
+| --- | --- | --- | --- |
+| 1 | Ish joyingizni tayyorlaymiz | Kompyuter, Google | 5 ta papkangiz ko‘ringan ekran rasmini yuklang. Izohga ikki bosqichli himoya yoqilganini yozing. Parol yoki kodni hech kimga yubormang, o‘qituvchiga ham. |
+| 2 | AI nima va Claude bilan birinchi suhbat | Claude | Suhbatingizning eng foydali joyi ko‘ringan ekran rasmini yuklang. Izohga yozing: 5 ta faktdan nechtasi to‘g‘ri chiqdi va qayerdan tekshirdingiz. |
+| 3 | Boss: 3 oylik shaxsiy reja | Claude | Rejangizni yuklang: kim bo‘lmoqchisiz, haftasiga necha soat ishlaysiz, 3 oydan keyin qo‘lingizda qanday 3 ta tayyor ish bo‘ladi. |
 
-### 2-hafta. AI nima va nima emas
+### 2-bosqich. Prompt asoslari
 
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 4 | AI qanday ishlaydi | Suhbat, misollar | «Mening ishimda AI» degan qisqa matn yozing: AI yordam beradigan 3 ta ish, AI ga ishonib bo‘lmaydigan 1 ta ish va sababi. |
-| 5 | Claude bilan birinchi suhbat | Claude | Claude bilan kamida 5 ta xabardan iborat suhbat qiling. Suhbatdan sizga eng foydali bo‘lgan javobni nusxalab yuboring va nega foydali ekanini 2 gapda yozing. |
-| 6 | Tekshirish va xavfsizlik | Claude | 5 ta faktdan iborat ro‘yxat yuboring. Har birining yoniga to‘g‘ri, xato yoki topilmadi deb yozing va tekshirgan manbangizni ko‘rsating. |
+| Dars | Mavzu | Vosita | Nima yuklanadi |
+| --- | --- | --- | --- |
+| 4 | 5 qismli prompt | Claude | Bir vazifaning oddiy va 5 qismli prompti hamda ikkala javobini yuklang. Izohga eng katta farqni 2 gapda yozing. |
+| 5 | Namuna, bo‘laklash va format | Claude | Namunali promptingiz va chiqqan matnni yuklang. Izohga yozing: Claude uslubning qaysi 3 belgisini ushladi? |
+| 6 | Boss: prompt dueli | Claude | 3 ta duel jadvalini yuklang: kuchsiz prompt, kuchli prompt, ballar va g‘alaba sababi. |
 
-### 3-hafta. Prompt: to‘g‘ri so‘rash
+### 3-bosqich. Prompt ustasi
 
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 7 | 5 qismli prompt | Claude | O‘z sohangiz uchun bitta oddiy va bitta 5 qismli prompt yozing. Ikkala javobni yuboring va eng katta farqni 2 gapda ayting. |
-| 8 | Namuna berish va sayqallash | Claude | Bitta matnning birinchi va oxirgi versiyasini yuboring. Orada bergan 3 ta tuzatishingizni ham yozing. |
-| 9 | Rasm va fayl bilan ishlash | Claude | Uchta rasmni (birinchi ikkitasi va maslahatdan keyingisi) bitta Drive papkasiga solib, havolasini yuboring. Claude’ning qaysi maslahati eng foydali bo‘lganini yozing. |
+| Dars | Mavzu | Vosita | Nima yuklanadi |
+| --- | --- | --- | --- |
+| 7 | Katta ishni zanjirga bo‘lish | Claude | Zanjiringizning hamma qadamini va yakuniy natijani yuklang. Izohga qaysi qadamda o‘zingiz aralashganingizni yozing. |
+| 8 | Tekshirish va o‘zini tuzattirish | Claude | Birinchi baho, tuzatilgan variant va ikkinchi bahoni yuklang. Izohga chiqqan yangi qoidangizni yozing. |
+| 9 | Boss: shaxsiy prompt kutubxonasi | Claude, Google Docs | 10 ta qolipli kutubxonangizni yuklang. Izohga sinagan 3 tasining natijasini yozing. |
 
-### 4-hafta. Birinchi videongiz
+### 4-bosqich. Claude studiyasi
 
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 10 | 100 ta g‘oyadan bittasi | Claude | Tanlangan g‘oyani yozing: mavzu, kimga mo‘ljallangan, nega aynan shuni tanladingiz va qaysi detalni o‘zingiz qo‘shdingiz. |
-| 11 | Birinchi ssenariy | Claude | Tayyor ssenariyni jadval ko‘rinishida yuboring: soniya, kadrda nima ko‘rinadi, nima deyiladi. Jami 30 soniyadan oshmasin. |
-| 12 | 1-oy loyihasi: 30 soniyalik video | Telefon, CapCut | 30 soniyalik videongiz havolasini va ssenariysini yuboring. Yakunda yozing: nima yaxshi chiqdi va keyingi safar nimani boshqacha qilasiz. |
+| Dars | Mavzu | Vosita | Nima yuklanadi |
+| --- | --- | --- | --- |
+| 10 | Loyiha, bilim fayllari va konnektor | Claude Projects | Loyiha ko‘rsatmasi va ikki javob solishtirilgan ekran rasmini yuklang. |
+| 11 | Artefakt va tayyor skilllar | Claude Pro | Hisoblagich artefakti va skill yoqilgan ekran rasmini yuklang. Izohga skill promptingizda nimani o‘zgartirganini yozing. |
+| 12 | Boss: o‘z skillingiz | Claude Pro | Skillingiz faylini yoki matnini va 3 ta sinov natijasini yuklang. |
 
-## 2-oy. Claude ustasi
+### 5-bosqich. Bozor va ssenariy
 
-### 5-hafta. Projects: Claude sizni taniydi
+| Dars | Mavzu | Vosita | Nima yuklanadi |
+| --- | --- | --- | --- |
+| 13 | Instagramda raqobatchi tahlili | Instagram, Meta Ad Library, Claude | 15 ta videoli jadval va 3 ta xulosani yuklang. Raqamlarni o‘zingiz ko‘chiring, sahifalarni avtomatik yig‘adigan begona dasturlardan foydalanmang. |
+| 14 | Ilgak, hikoya va ssenariy | Claude | Jadval ko‘rinishidagi ssenariyni yuklang: soniya, kadr, matn, ovoz. O‘zingiz o‘qigan ovoz yozuvini qo‘shsangiz, yana yaxshi. |
+| 15 | Boss: 7 kunlik kontent reja | Claude | 7 kunlik reja va 3 ta tekshirilgan ssenariyni yuklang. |
 
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 13 | Loyiha (Project) ochamiz | Claude Projects | Loyihangiz nomi, maqsadi va ichidagi 2 ta suhbat mavzusini yozing. Ekran rasmi havolasini qo‘shing. |
-| 14 | Ko‘rsatma va bilim fayllari | Claude Projects | Loyihangizning ko‘rsatma matnini yuboring. Ostiga ko‘rsatmadan oldingi va keyingi javobdan bittadan namuna qo‘ying. |
-| 15 | Bir oylik kontent reja | Claude Projects | 12 ta videodan iborat bir oylik rejani yuboring: sana, mavzu, ilgak, maqsad. |
+### 6-bosqich. AI rasm
 
-### 6-hafta. Artefaktlar: suhbatdan tayyor ishga
+| Dars | Mavzu | Vosita | Nima yuklanadi |
+| --- | --- | --- | --- |
+| 16 | Rasm prompti | Nano Banana | 4 ta rasmni bitta sahifaga yig‘ib yuklang: 3 xil plan va 1 ta tahrir. Izohga promptlarini yozing. |
+| 17 | Uslub pasporti va doimiy qahramon | Nano Banana, Claude | Qahramon varag‘i va 4 ta sahnani yuklang. Izohga uslub pasportini yozing. |
+| 18 | Boss: AI raskadrovka | Nano Banana, Claude | 8 kadrli raskadrovkani bitta fayl qilib yuklang. Izohga ko‘rsatgan odamingiz nimani tushunganini yozing. |
 
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 16 | Artefakt nima | Claude Artifacts | Syomkaga tayyorgarlik artefaktingiz havolasini yoki ekran rasmini yuboring. Qaysi 3 ta o‘zgarishni so‘raganingizni yozing. |
-| 17 | O‘zingizga kerakli kichik dastur | Claude Artifacts | Kichik dasturingiz havolasini yuboring. Uni qaysi 3 ta misol bilan sinaganingizni va natijasini yozing. |
-| 18 | Ulashish: mijozga ko‘rsatamiz | Claude Artifacts | O‘zingiz haqingizdagi bir sahifali taqdimot havolasini yuboring. Unda kimsiz, nima qilasiz va qanday bog‘lanish mumkinligi bo‘lsin. |
+### 7-bosqich. AI video: Veo
 
-### 7-hafta. Skilllar: bir marta o‘rgat, doim ishlat
+| Dars | Mavzu | Vosita | Nima yuklanadi |
+| --- | --- | --- | --- |
+| 19 | Veo prompti | Google Flow (Veo) | Eng yaxshi kadringizni video qilib yuklang. Izohga promptini va jami sarflangan kreditni yozing. |
+| 20 | Kadrdan kadrga: uzluksizlik | Google Flow | 3 xil usulda qilingan 3 ta klipni bitta videoga ulab yuklang. |
+| 21 | Boss: uzluksiz sahna | Google Flow | 20-30 soniyalik sahnani yuklang. Izohga yozing: reja bo‘yicha necha kredit, aslida necha kredit ketdi. |
 
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 19 | Skill nima | Claude Skills | O‘z ishingizdan 6 ta vazifani yozing va har biriga prompt, Project yoki skill deb belgilang. Sababini bir gapda ayting. |
-| 20 | O‘z skillingizni yaratamiz | Claude Skills | Skillingiz matnini va u bilan yaratilgan bitta natijani yuboring. |
-| 21 | Skillni sinash va yaxshilash | Claude Skills | 3 ta sinov natijasi, ballari va skillga qo‘shgan yangi qoidangizni yuboring. |
+### 8-bosqich. Ovoz va montaj
 
-### 8-hafta. Konnektorlar va katta ish
+| Dars | Mavzu | Vosita | Nima yuklanadi |
+| --- | --- | --- | --- |
+| 22 | AI ovoz va musiqa | ElevenLabs | 30 soniyalik ovoz faylini yuklang. Izohga yozing: qaysi so‘zlarni eshitilishiga qarab o‘zgartirdingiz? |
+| 23 | CapCut: ritm va subtitr | CapCut | 15 soniyalik parchani ikki xil yuklang: montajdan oldin va keyin, bitta videoda ketma-ket. |
+| 24 | Boss: tayyor Reels | Hammasi | 30-45 soniyalik tayyor Reels’ni yuklang. Izohga 3 kishining fikri va qilgan tuzatishingizni yozing. |
 
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 22 | Konnektorlar: Claude’ga qo‘l beramiz | Claude Connectors | Claude konnektor orqali topib bergan natijani yuboring. Yana yozing: qaysi ruxsatni berdingiz va uni qanday uzasiz. |
-| 23 | Tadqiqot: bozorni o‘rganamiz | Claude (veb-qidiruv) | Bir sahifali tadqiqot yuboring: 5 ta raqobatchi, 3 ta xulosa va tekshirilgan manbalar havolasi. |
-| 24 | 2-oy loyihasi: Kontent shtabi | Claude | 3 daqiqagacha ekran yozuvi yuboring: mavzudan tayyor ssenariygacha qanday borishingizni ko‘rsating. Yoniga 3 ta ssenariy va artefakt havolasini qo‘shing. |
+### 9-bosqich. Video turlari
 
-## 3-oy. Kamera va montaj
+| Dars | Mavzu | Vosita | Nima yuklanadi |
+| --- | --- | --- | --- |
+| 25 | Higgsfield: kamera va model tanlash | Higgsfield | Bir kadrning 3 xil harakatli variantini bitta videoda yuklang. Izohga model jadvalini yozing. |
+| 26 | Reklama va operator bilan ishlash | Claude, Nano Banana, Veo | Operatorga topshiriqni PDF qilib va bitta aralash kadr yoki rolikni yuklang. Fayl bitta bo‘lsa, ikkinchisini havola qiling. |
+| 27 | Boss: 3 xil video | Higgsfield, Veo, CapCut | 3 ta videoni bitta faylga ulab yoki eng yaxshisini yuklab, papka havolasini qo‘shing. Izohga har turning 3 ta qoidasini yozing. |
 
-### 9-hafta. Ko‘z: kadrni ko‘rishni o‘rganamiz
+### 10-bosqich. Kino va karyera
 
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 25 | Kadr va kompozitsiya | Telefon | Bitta sahnaning 6 ta kadrini yuboring: 3 xil plan, har biri ikki kompozitsiyada. Eng yaxshisini belgilang. |
-| 26 | Yorug‘lik va ovoz | Telefon, mikrofon | 30 soniyalik solishtirma video yuboring: yomon yorug‘lik va ovoz, keyin yaxshisi. |
-| 27 | Kamera harakati | Telefon | 4 xil harakatdan iborat 20 soniyalik video yuboring. Har birining ma’nosini bir gapda yozing. |
+| Dars | Mavzu | Vosita | Nima yuklanadi |
+| --- | --- | --- | --- |
+| 28 | Telegram kanal, bot va joylash | Telegram, Make, Instagram | Avtomatika ishlagan ekran rasmini yuklang va kanal havolasini qo‘shing. |
+| 29 | Portfolio, narx va birinchi mijoz | Claude Artifacts | Portfolio havolasi va 3 ta paket hamda yuborilgan murojaatlar ko‘ringan faylni yuklang. Begona odamlarning shaxsiy ma’lumotini yopib qo‘ying. |
+| 30 | Boss: film va himoya | Hammasi | 60-90 soniyalik filmni yuklang. Izohga yozing: g‘oya, eng qiyin qaror, jami xarajat va keyingi 3 oylik reja. |
 
-### 10-hafta. Hikoya: qog‘ozdan syomkagacha
+## Manbalar
 
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 28 | Hikoya tuzilishi | Claude | 60 soniyalik hikoya matnini yuboring. Istak, to‘siq va o‘zgarishni belgilab ko‘rsating. |
-| 29 | Raskadrovka (storyboard) | Claude Artifacts | 8-12 kadrli raskadrovkangizni yuboring (artefakt havolasi yoki qo‘lda chizilgan rasm). |
-| 30 | Syomka kuni | Telefon, raskadrovka | Syomka papkangiz havolasini va belgilab chiqilgan kadrlar ro‘yxatini yuboring. |
-
-### 11-hafta. Montaj: ritm yaratamiz
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 31 | CapCut asoslari | CapCut | Videoning birinchi yig‘ilgan variantini (effektsiz, musiqasiz) yuboring. |
-| 32 | Ritm va o‘tishlar | CapCut | Yangi variantni yuboring va J yoki L kesish ishlatilgan 2 ta soniyani yozing. |
-| 33 | O‘zbekcha subtitr | CapCut, Claude | Subtitrli videoni yuboring. Imlo xatosi bo‘lmasin. |
-
-### 12-hafta. Rang, ovoz va loyiha
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 34 | Rang bilan kayfiyat | CapCut | Bitta videoning rangdan oldingi va keyingi holatini yonma-yon yuboring. |
-| 35 | Musiqa, effekt va mualliflik huquqi | CapCut | Ovozi to‘liq ishlangan videoni va musiqa litsenziyasi yozilgan sahifa havolasini yuboring. |
-| 36 | 3-oy loyihasi: hikoya video | Hammasi | 45-60 soniyalik videoni, raskadrovkasini va 3 kishining fikri asosida qilgan 2 ta tuzatishingizni yuboring. |
-
-## 4-oy. AI rasm va ovoz
-
-### 13-hafta. AI rasm: so‘zdan kadrga
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 37 | Rasm prompti | Google Flow yoki Gemini | Bitta sahnaning 4 ta varianti va promptini yuboring. Qaysi so‘z natijani eng ko‘p o‘zgartirganini yozing. |
-| 38 | Uslubni bir xil saqlash | Google Flow, Claude | Uslub pasporti va shu uslubdagi 4 ta kadrni yuboring. |
-| 39 | Doimiy qahramon | Google Flow | Qahramon varag‘i va 4 ta sahnani yuboring. |
-
-### 14-hafta. Rasmni tahrirlash va muqova
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 40 | Tozalash va kengaytirish | Adobe Express yoki Gemini | Oldin va keyin rasmlarini yuboring: fon almashtirilgan va 9:16 ga kengaytirilgan. |
-| 41 | Muqova (thumbnail) | Adobe Express, Claude | 3 ta muqova va 5 kishilik ovoz berish natijasini yuboring. |
-| 42 | AI raskadrovka | Google Flow, Claude | 10 kadrli AI raskadrovkani yuboring. |
-
-### 15-hafta. AI ovoz va musiqa
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 43 | Matndan ovoz | ElevenLabs | 30 soniyalik ovoz faylini va matnini yuboring. Qaysi so‘zlarni o‘zgartirib yozganingizni belgilang. |
-| 44 | O‘z ovozingiz va rozilik | ElevenLabs | Ikki ovoz namunasini (o‘zingiz va AI) va rozilik xati namunasini yuboring. |
-| 45 | AI musiqa va effektlar | ElevenLabs | Bir videoning 2 xil musiqali variantini yuboring va kayfiyat qanday o‘zgarganini yozing. |
-
-### 16-hafta. Halol AI va loyiha
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 46 | Halollik va huquq | Claude | 5 bandli shaxsiy halollik qoidangizni va platforma qoidalariga havolani yuboring. |
-| 47 | Rasmni jonlantirish | CapCut | 15 soniyalik animatik parchasini yuboring. |
-| 48 | 4-oy loyihasi: AI animatik | Hammasi | 45-60 soniyalik animatikni, promptlar ro‘yxatini va ishlatilgan vositalarni yuboring. |
-
-## 5-oy. AI video
-
-### 17-hafta. Birinchi AI kadrlar
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 49 | Rasmdan videoga | Google Flow yoki Kling | 3 ta jonlantirilgan kadr va sinovlar jadvalini yuboring. |
-| 50 | Matndan videoga | Google Flow yoki Kling | Bir sahnaning ikki xil yo‘l bilan qilingan variantini va solishtirma jadvalni yuboring. |
-| 51 | Xatolarni tuzatish | Google Flow yoki Kling | Xatolar jurnalini yuboring: 5 ta xato, sababi, yechimi va 2 ta tuzatilgan kadr. |
-
-### 18-hafta. Kamera va uzluksizlik
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 52 | AI kamerani boshqarish | Google Flow yoki Kling | 4 xil kamera harakatli kadr va o‘zingiz tuzgan kamera lug‘atini yuboring. |
-| 53 | Kadrdan kadrga bog‘lash | Google Flow | 3 kadrdan iborat uzluksiz 15-20 soniyalik sahnani yuboring. |
-| 54 | Dialogli sahna | Google Flow, ElevenLabs | 15-25 soniyalik dialogli sahnani yuboring. |
-
-### 19-hafta. Aralash video: haqiqat va AI
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 55 | Haqiqiy syomkaga AI qo‘shish | CapCut, Google Flow | 20-30 soniyalik aralash video yuboring va qaysi soniyalar AI ekanini yozing. |
-| 56 | AI boshlovchi (avatar) | HeyGen yoki shunga o‘xshash | Avatar va o‘zingiz gapirgan variantni yuboring. Qaysi biri ishonchliroq va nega? |
-| 57 | Mahsulot reklamasi | Hammasi | Bitta mahsulotning 3 xil ilgakli 20 soniyalik reklamasini yuboring. |
-
-### 20-hafta. Yakuniy sayqal va film
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 58 | Sifatni oshirish | CapCut, Topaz yoki shunga o‘xshash | Bir sahnaning oldingi va sayqallangan variantini yuboring. |
-| 59 | AI film rejasi | Claude | Film rejasini yuboring: hikoya, kadrlar jadvali, kredit byudjeti va zaxira yechimlar. |
-| 60 | 5-oy loyihasi: 60 soniyalik film | Hammasi | 60 soniyalik filmni, afishasini va premyerada olgan 3 ta fikrni yuboring. |
-
-## 6-oy. Kasb va pul
-
-### 21-hafta. O‘z ishlab chiqarish tizimingiz
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 61 | Jarayon xaritasi | Claude Artifacts | Jarayon xaritangizni yuboring: bosqichlar, vaqt, vosita va tayyorlik mezoni. |
-| 62 | Skilllar to‘plami | Claude Skills | 3 ta skill va ulardan o‘tgan bitta loyiha natijasini yuboring. |
-| 63 | Bitta syomkadan 10 ta kontent | Claude, CapCut | Bitta manbadan chiqqan 5 ta tayyor kontentni yuboring. |
-
-### 22-hafta. Mijoz bilan ishlash
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 64 | Brif va taklif | Claude | To‘ldirilgan brif va bir sahifali taklifni yuboring. |
-| 65 | Narx va kelishuv | Claude Artifacts | 3 ta paket, hisob-kitobi va kelishuv bandlarini yuboring. |
-| 66 | Portfolio va birinchi mijoz | Claude Artifacts | Portfolio havolasini va yuborgan 3 ta murojaatingizni yuboring. |
-
-### 23-hafta. Tarqatish va o‘sish
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 67 | Joylash va sarlavha | Instagram, YouTube | Joylangan 3 ta video havolasini yuboring. |
-| 68 | Raqamlarni o‘qish | Claude | Statistika jadvali, bitta taxmin va uni sinaydigan yangi videoni yuboring. |
-| 69 | Yangi vositani o‘zingiz o‘rganasiz | Claude | Yangi vosita haqida bir sahifali baho va sinov natijasini yuboring. |
-
-### 24-hafta. Diplom
-
-| Dars | Mavzu | Vosita | Vazifa |
-|---|---|---|---|
-| 70 | Diplom: brif va reja | Hammasi | Brif, ssenariy, raskadrovka va mijoz tasdig‘ini yuboring. |
-| 71 | Diplom: ishlab chiqarish | Hammasi | Birinchi variant, mijoz tuzatishlari ro‘yxati va yakuniy videoni yuboring. |
-| 72 | Diplom himoyasi | Hammasi | Taqdimot, yakuniy portfolio havolasi va 3 oylik rejangizni yuboring. |
+- [Claude narxlari](https://claude.com/pricing)
+- [Claude’ga skill yuklash](https://support.claude.com/en/articles/12512180)
+- [Google Flow kreditlari](https://support.google.com/flow/answer/16526234)
+- [Google Flow ishlaydigan davlatlar](https://support.google.com/flow/answer/16353544)
+- [Higgsfield narxlari](https://higgsfield.ai/blog/higgsfield-pricing-explained)
+- [ElevenLabs narxlari](https://elevenlabs.io/pricing)
+- [Make narxlari](https://www.make.com/en/pricing)
