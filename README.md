@@ -3,7 +3,8 @@
 3 oylik kurs platformasi: 10 bosqich, 30 dars. 1-2 kishini noldan AI video mutaxassisligiga olib chiqadi. O‘quvchi ishini yuklamasa, keyingi dars ochilmaydi.
 
 - To‘liq reja va obuna xarajati: [docs/REJA.md](docs/REJA.md)
-- Dars matnlari: `public/curriculum.js`
+- 30 ta darsning to‘liq matni bitta kitobda: [docs/DARSLAR.md](docs/DARSLAR.md)
+- Dars tuzilishi, vazifa, test: `public/curriculum.js`; tushuntirish va qadam izohlari: `public/matn1.js` (1-12), `matn2.js` (13-21), `matn3.js` (22-30)
 - Prompt qoidalari va konstruktor: `public/prompts.js`
 - Tayyor Claude skilllari: `public/skills.js`
 - Obunalar va narxlar: `public/tools.js`
@@ -44,4 +45,4 @@ Internetga chiqarganda HTTPS majburiy, aks holda kirish ishlamaydi. Nginx ortida
 - `server.js`: kirish, sessiya, fayl yuklash, skill zip va SQLite baza.
 - `public/app.js`, `styles.css`, `art.js`: interfeys.
 - `npm test`: qoidalar va server testlari.
-- `npm run reja`: dars matni o‘zgargach, `docs/REJA.md` ni yangilaydi.
+- `npm run reja`: dars matni o‘zgargach, `docs/REJA.md` va `docs/DARSLAR.md` ni yangilaydi.

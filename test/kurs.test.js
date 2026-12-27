@@ -77,7 +77,7 @@ test("obuna va skill vaqtidan oldin berilmaydi", () => {
   const { s, id, U } = setup();
   assert.throws(() => act(s, U, "tool", { tool: "claude", on: true, price: 20 }, ctx()), /Hali olmang/);
   assert.equal(skillOpen(s, U, "prompt-ustasi"), null);
-  for (let i = 1; i <= 10; i++) { finish(s, U, i); act(s, T, "review", { sid: id, lid: i, ok: true, stars: 2 }, ctx()); }
+  for (let i = 1; i <= 12; i++) { finish(s, U, i); act(s, T, "review", { sid: id, lid: i, ok: true, stars: 2 }, ctx()); }
   act(s, U, "tool", { tool: "claude", on: true, price: "20" }, ctx());
   assert.equal(view(s, T, now).students[0].tools.claude.price, 20);
   assert.ok(skillOpen(s, U, "prompt-ustasi"));
@@ -94,6 +94,15 @@ test("skill fayllari Claude talabiga mos", () => {
     assert.match(skillText(x), /^---\nname: [a-z-]+\ndescription: "[^"\n]{20,1000}"\n---\n/);
   }
   assert.ok(STAGES.every(s => s.lessons.length === 3));
+});
+test("har darsning to'liq matni bor", () => {
+  for (const l of LESSONS) {
+    assert.ok(l.min && l.result && l.need, l.id + "-dars");
+    assert.equal(l.how.length, l.steps.length, `${l.id}-dars: har qadamga izoh kerak`);
+    assert.equal(l.teach.length, 3); assert.ok(l.teach.every(x => x.length === 3 && x.every(Boolean)));
+    assert.ok(l.err.length >= 2 && l.tutor.length === 3, l.id + "-dars");
+    assert.ok(!/[\u0400-\u04FF]/.test(JSON.stringify(l)), `${l.id}-darsda kirill harfi bor`);
+  }
 });
 test("hafta dushanbadan, Toshkent vaqti bilan", () => {
   assert.equal(weekOf(Date.UTC(2026, 11, 27, 19, 0)) - weekOf(Date.UTC(2026, 11, 27, 18, 59)), 1);

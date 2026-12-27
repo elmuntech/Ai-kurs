@@ -1,5 +1,8 @@
 // Kurs mazmuni: 10 bosqich x 3 dars = 30 dars, 12 hafta. Har bosqichning 3-darsi boss vazifa.
 // Matnni o'zgartirsangiz, keyin `npm run reja` ni ishga tushiring. Oddiy ' yozilaveradi: uz() uni o‘ g‘ va ’ ga aylantiradi.
+import m1 from "./matn1.js";
+import m2 from "./matn2.js";
+import m3 from "./matn3.js";
 export const uz = s => s.replace(/([oOgG])'/g, "$1‘").replace(/'/g, "’");
 export const deep = v => typeof v === "string" ? uz(v) : Array.isArray(v) ? v.map(deep)
   : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) : v;
@@ -101,16 +104,16 @@ const raw = [
     "Loyiham uchun ko'rsatma yozishda yordam ber. Menga 7 ta savolni bittadan ber: tomoshabin, ohang, mavzular, taqiqlar, javob shakli haqida. Keyin 150 so'zdan oshmaydigan ko'rsatma yoz va uni sinash uchun 3 ta topshiriq taklif qil.",
     [["Loyiha qachon kerak?", ["Bir martalik savolda", "Bir mavzuga ko'p qaytganda", "Hech qachon"], 1, "Har safar qayta tushuntirib o'tirmaysiz."],
      ["Konnektorga qanday ruxsat berasiz?", ["Hammasini", "Birovning akkauntini", "Faqat ishga keraklisini"], 2, "Kam ruxsat, kam xavf."]]),
-  L("Artefakt va tayyor skilllar", "Claude Pro",
+  L("Artefakt va tayyor skilllar", "Claude",
     "Artefakt bu Claude yasagan tayyor buyum: jadval, sahifa, kichik dastur. Skill esa Claude'ga yozib berilgan retsept: ishni qaysi tartibda va qaysi qoida bilan qilish. Bugundan sizga tayyor skilllar beriladi.",
     ["Artefakt yasash va tuzattirish", "Prompt, loyiha va skill farqi", "Kurs skilllarini o'rnatish"],
-    ["Claude Pro obunasini oling va Asboblar bo'limida belgilang: o'z skillingizni yuklash uchun pullik tarif kerak.", "Kredit va xarajat hisoblagichini artefakt qilib yarating. Uchta raqam bilan tekshiring.", "Asboblar bo'limidan «Prompt ustasi» skillini oling.", "Claude'da Customize, keyin Skills bo'limida uni yuklang va yoqing. Kod bajarish yoqilgan bo'lsin.", "Oddiy bir promptingizni shu skill bilan yaxshilang."],
+    ["Claude sozlamalarida kod bajarish va fayl yaratishni yoqing.", "Kredit va xarajat hisoblagichini artefakt qilib yarating. Uchta raqam bilan tekshiring.", "Asboblar bo'limidan «Prompt ustasi» skillini oling.", "Skillni Claude'ga yuklang va yoqing.", "Oddiy bir promptingizni shu skill bilan yaxshilang."],
     "Hisoblagich artefakti va skill yoqilgan ekran rasmini yuklang. Izohga skill promptingizda nimani o'zgartirganini yozing.",
     "Ekran rasmi yoki havola", ["Hisoblagich to'g'ri hisoblaydi", "Skill o'rnatilgan", "Skill natijasi solishtirilgan"],
     "Menga artefakt ko'rinishida video xarajati hisoblagichini yasab ber. Kiritiladi: kadrlar soni, har kadrga urinishlar, bitta urinish krediti, 100 kredit narxi, montaj soati, soatbay narxim. Chiqadi: jami kredit, tannarx va mijozga taklif narxi (foyda foizini o'zim yozaman). O'zbek tilida, telefonda qulay. Hisobni tekshirishim uchun bitta misolni qadam bilan ko'rsat.",
     [["Skill nimaga o'xshaydi?", ["Yozib qo'yilgan retseptga", "Rasmga", "Parolga"], 0, "Usul bir marta yoziladi, har safar ishlaydi."],
      ["Begona odam bergan skillni nima qilasiz?", ["Darhol o'rnataman", "Avval ichini o'qiyman", "Do'stlarga tarqataman"], 1, "Ichida zararli ko'rsatma bo'lishi mumkin."]]),
-  L("Boss: o'z skillingiz", "Claude Pro",
+  L("Boss: o'z skillingiz", "Claude",
     "Endi retseptni o'zingiz yozasiz. Yaxshi skill uch narsani biladi: qachon ishga tushadi, qadamlari qanday va yaxshi natija qanday ko'rinadi.",
     ["Skill tarkibi: nom, tavsif, qadam, namuna", "3 xil mavzuda sinash", "Xatoni yangi qoidaga aylantirish"],
     ["Eng ko'p takrorlaydigan ishingizni tanlang.", "Claude'dan skill yaratishda yordam so'rang va savollariga javob bering.", "Eng yaxshi ishingizni namuna qilib bering.", "Skillni o'rnating va 3 xil mavzuda sinang.", "Eng zaif natijadan bitta yangi qoida chiqarib, skillga qo'shing."],
@@ -188,7 +191,7 @@ const raw = [
   L("Kadrdan kadrga: uzluksizlik", "Google Flow",
     "Sharf chap yelkada edi, endi o'ngda: tomoshabin darhol sezadi. Flow'da birinchi va oxirgi kadrni berish, namuna rasmlardan yaratish va klipni davom ettirish mumkin. Shular bilan sahna uzilmaydi.",
     ["Birinchi va oxirgi kadr usuli", "Namunalardan video yaratish", "Klipni davom ettirish"],
-    ["Raskadrovkadan ikki qo'shni kadrni oling va Frames to Video bilan ulang.", "Qahramon varag'i va joy rasmini Ingredients to Video'ga berib, yangi kadr yarating.", "Bitta klipni Extend bilan davom ettiring.", "Ro'yxat bilan tekshiring: kiyim, qo'l, yorug'lik, yo'nalish.", "Qaysi usul qaysi holatga mosligini yozing."],
+    ["Raskadrovkadan ikki qo'shni kadrni oling va Frames to Video bilan ulang.", "Qahramon varag'i va joy rasmini Ingredients to Video usulida berib, yangi kadr yarating.", "Bitta klipni Extend bilan davom ettiring.", "Ro'yxat bilan tekshiring: kiyim, qo'l, yorug'lik, yo'nalish.", "Qaysi usul qaysi holatga mosligini yozing."],
     "3 xil usulda qilingan 3 ta klipni bitta videoga ulab yuklang.",
     "MP4 video", ["3 ta usul ishlatilgan", "Qahramon bir xil", "Usullar xulosasi yozilgan"],
     "Mana ikkita kadrim: [1-kadr tavsifi] va [2-kadr tavsifi]. Birinchisidan ikkinchisiga 8 soniyada tabiiy o'tadigan inglizcha video prompti yoz: kamera bitta silliq harakat qilsin, kiyim, yorug'lik va yo'nalish o'zgarmasin. O'tish juda katta bo'lsa, orasiga qaysi kadr kerakligini ayt.",
@@ -259,16 +262,16 @@ const raw = [
     "Men [video turi] qilmoqchiman. Mana 3 ta namuna tavsifi: [tavsiflar]. Shu janrning 5 ta qoidasini chiqar: tempi, kadrlari, ovozi, rangi, yakuni. Keyin [mavzu] uchun 15 soniyalik reja yoz: 4 kadr, har birida bitta harakat. Eng ko'p uchraydigan 2 ta xatoni ham ayt.",
     [["Yangi janrni nimadan boshlaysiz?", ["Darhol kredit sarflashdan", "Namunadan qoidasini chiqarishdan", "Yangi obunadan"], 1, "Qoidasini bilsangiz, kamroq urinish ketadi."]]) ]},
 
-{ name: "Kino va karyera", color: "ink", month: 3, weeks: "10-12-hafta", goal: "O'z filmi, kanali va birinchi mijozi bilan bozorga chiqish.", project: "60-90 soniyalik film va himoya", lessons: [
-  L("Telegram kanal, bot va joylash", "Telegram, Make, Instagram",
-    "Ishingizni ko'rsatmasangiz, sizni hech kim topmaydi. Telegram kanal portfolio bo'ladi, bot esa kotib: papkaga tayyor video tushsa, kanalga o'zi chiqaradi. Kod kerak emas.",
-    ["BotFather bilan bot ochish", "Make'da oddiy avtomatika", "Sarlavha, tavsif va AI belgisi"],
-    ["Telegramda portfolio kanalini oching.", "@BotFather orqali bot yarating va uni kanalga admin qiling. Bot tokeni parol bilan teng: hech kimga yubormang.", "make.com da bepul akkaunt oching: Google Drive'ga yangi fayl tushsa, bot kanalga xabar yuborsin.", "Bitta sinov fayli bilan tekshiring, xato bo'lsa xabarini Claude'ga ko'rsating. Tokenni o'chirib ko'rsating.", "3 ta eng yaxshi ishingizni kanalga va Instagram'ga joylang."],
-    "Avtomatika ishlagan ekran rasmini yuklang va kanal havolasini qo'shing.",
-    "Ekran rasmi va havola", ["Bot kanalga o'zi yozgan", "Rasmda token ko'rinmaydi", "3 ta ish joylangan"],
-    "Menga Make'da kod yozmasdan avtomatika tuzishda yordam ber: Google Drive'dagi «5-Tayyor ishlar» papkasiga yangi video tushsa, Telegram botim kanalga nomi va havolasini yuborsin. Men yangi boshlovchiman: har safar bitta qadam ayt, natijasini so'ra, keyin davom et. Bepul tarif cheklovlarini ham aytib o't.",
+{ name: "Kino va karyera", color: "ink", month: 3, weeks: "10-12-hafta", goal: "O'z filmi, mijozga javob beradigan boti va birinchi takliflari bilan bozorga chiqish.", project: "60-90 soniyalik film va himoya", lessons: [
+  L("Telegram kanal va mijoz boti", "Telegram, Make",
+    "Ishingizni ko'rsatmasangiz, sizni hech kim topmaydi. Telegram kanal vitrina bo'ladi, bot esa sotuvchi: yozgan odamga darrov javob beradi va sizga xabar yetkazadi. Kod kerak emas.",
+    ["Portfolio kanali", "BotFather bilan bot ochish", "Make'da avtomatik javob"],
+    ["Portfolio kanalini oching va 3 ta eng yaxshi ishingizni joylang.", "@BotFather orqali bot yarating. Bot tokeni parol bilan teng: hech kimga yubormang.", "Make'da bepul akkaunt oching va botni ulang.", "Avtomatik javob va sizga xabar uzatishni qo'shing.", "Do'stingizdan botga yozishini so'rang, keyin bot manzilini kanal va Instagram tavsifiga qo'ying."],
+    "Do'stingiz bot bilan yozishgan va sizga xabar kelgan ekran rasmlarini yuklang. Kanal havolasini qo'shing.",
+    "Ekran rasmlari va havola", ["Bot o'zi javob bergan", "Mijoz xabari sizga yetib kelgan", "Rasmda token ko'rinmaydi", "Kanalda 3 ta ish bor"],
+    "Men AI video qilaman. Telegram botim yangi yozgan odamga avtomatik yuboradigan javob matnini yoz. Ichida: salomlashish, bir gapda nima qilishim, ishlarim havolasi [kanal], bitta oson savol va qachon o'zim javob berishim. 40 so'zgacha, samimiy, va'dasiz. 3 xil variant ber. Keyin mijoz berishi mumkin bo'lgan 5 ta savolga qisqa javob namunasini yoz.",
     [["Bot tokenini kimga berasiz?", ["Do'stimga", "Hech kimga", "Kanalga yozaman"], 1, "Token qo'lga tushsa, botni begona odam boshqaradi."],
-     ["Avtomatika nima uchun kerak?", ["Takroriy ishni o'zi qilishi uchun", "Ssenariy yozishi uchun", "Pul to'lash uchun"], 0, "Siz ijod qilasiz, bot tashiydi."]]),
+     ["Bot mijozga nima uchun kerak?", ["Darrov javob olishi uchun", "Videoni o'zi yaratishi uchun", "Narxni oshirish uchun"], 0, "Siz uxlab yotganingizda ham odam javobsiz qolmaydi."]]),
   L("Portfolio, narx va birinchi mijoz", "Claude Artifacts",
     "Mijoz diplomni emas, ishni ko'radi. Narx taxmin emas, hisob: vaqt, kredit, tuzatish va foyda. Nechta tuzatish kirishini yozmasangiz, ular cheksiz bo'ladi.",
     ["5 ta ishli portfolio sahifasi", "Tannarx va 3 ta paket", "Halol murojaat xati"],
@@ -288,9 +291,10 @@ const raw = [
     [["Film rejasida qancha zaxira qoladi?", ["Umuman qolmaydi", "Kamida 20 foiz", "90 foiz"], 1, "Qiyin kadrlar har doim kutilganidan ko'p urinish oladi."]]) ]},
 ];
 
+const TEXT = deep({ ...m1, ...m2, ...m3 }); // har darsning to'liq matni
 export const LESSONS = [];
 export const STAGES = deep(raw).map((s, i) => ({ ...s, n: i + 1, lessons: s.lessons.map((l, j) => {
-  const o = { ...l, id: LESSONS.length + 1, stage: i + 1, boss: j === 2 };
+  const id = LESSONS.length + 1, o = { ...l, ...TEXT[id], id, stage: i + 1, boss: j === 2 };
   LESSONS.push(o);
   return o;
 }) }));

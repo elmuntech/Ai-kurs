@@ -1,6 +1,6 @@
-// docs/REJA.md ni dars ma'lumotlaridan yasaydi.
+// docs/REJA.md (qisqa reja) va docs/DARSLAR.md (30 darsning to'liq kitobi) ni yasaydi.
 import { writeFileSync } from "node:fs";
-import { STAGES, uz } from "../public/curriculum.js";
+import { STAGES, LESSONS, uz } from "../public/curriculum.js";
 import { METHOD as M } from "../public/method.js";
 import { TOOLS, SKIP, TOTAL_COST, PRICE_DATE } from "../public/tools.js";
 import { SKILLS } from "../public/skills.js";
@@ -57,12 +57,14 @@ ${M.rules.map(r => "- " + r).join("\n")}
 
 ## Darslar
 
+Har darsning to'liq matni: [DARSLAR.md](DARSLAR.md).
+
 ${STAGES.map(s => `### ${s.n}-bosqich. ${s.name}\n\n${table(["Dars", "Mavzu", "Vosita", "Nima yuklanadi"], s.lessons.map(l => [l.id, l.title, l.tool, l.task]))}`).join("\n\n")}
 
 ## Manbalar
 
 - [Claude narxlari](https://claude.com/pricing)
-- [Claude'ga skill yuklash](https://support.claude.com/en/articles/12512180)
+- [Claude'ga skill yuklash](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 - [Google Flow kreditlari](https://support.google.com/flow/answer/16526234)
 - [Google Flow ishlaydigan davlatlar](https://support.google.com/flow/answer/16353544)
 - [Higgsfield narxlari](https://higgsfield.ai/blog/higgsfield-pricing-explained)
@@ -70,3 +72,45 @@ ${STAGES.map(s => `### ${s.n}-bosqich. ${s.name}\n\n${table(["Dars", "Mavzu", "V
 - [Make narxlari](https://www.make.com/en/pricing)
 `;
 writeFileSync(new URL("../docs/REJA.md", import.meta.url), uz(text));
+
+const nums = a => a.map((x, i) => `${i + 1}. ${x}`).join("\n");
+const dars = l => `## ${l.id}-dars. ${l.title}
+
+**Vaqti:** ${l.min < 120 ? l.min + " daqiqa" : Math.round(l.min / 60) + " soat"}. **Vosita:** ${l.tool}.
+
+**Dars oxirida qo'lingizda:** ${l.result}
+
+**Oldindan kerak:** ${l.need}
+
+${l.idea}
+
+${l.teach.map(([t, d, ex], i) => `### ${i + 1}. ${t}\n\n${d}\n\n> **Misol.** ${ex.replace(/</g, "\\<")}`).join("\n\n")}
+
+### Amaliyot
+
+${l.steps.map((x, i) => `${i + 1}. **${x}**\n   ${l.how[i]}`).join("\n").replace(/<(?=\/?[a-z])/g, "\\<")}
+
+${l.prompt ? "### Tayyor prompt\n\n```text\n" + l.prompt + "\n```\n\n" : ""}### Vazifa
+
+${l.task}
+
+Qabul qilish mezoni:
+
+${l.checks.map(x => "- " + x).join("\n")}
+
+### Tiqilib qolsangiz
+
+${l.err.map(([q, a]) => `- **${q}.** ${a}`).join("\n")}
+
+### O'qituvchiga
+
+${nums(l.tutor)}`;
+const book = `# AI video kursi: 30 ta dars
+
+> Bu fayl \`npm run reja\` bilan yasaladi. Matnni \`public/curriculum.js\` va \`public/matn1.js\`, \`matn2.js\`, \`matn3.js\` da tahrirlang.
+
+${table(["Dars", "Mavzu", "Dars oxirida qo'lingizda"], LESSONS.map(l => [l.id, l.title, l.result]))}
+
+${LESSONS.map(dars).join("\n\n---\n\n")}
+`;
+writeFileSync(new URL("../docs/DARSLAR.md", import.meta.url), uz(book));

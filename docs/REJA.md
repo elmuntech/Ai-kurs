@@ -21,20 +21,20 @@
 | 7. AI video: Veo | 7-hafta | Kadrni jonlantirish va kadrlarni bir-biriga ulash. | 20-30 soniyalik uzluksiz sahna |
 | 8. Ovoz va montaj | 8-hafta | Tirik ovoz, ritm va subtitr bilan tayyor Reels yig‘ish. | 30-45 soniyalik tayyor Reels |
 | 9. Video turlari | 9-hafta | Buyurtmachilar so‘raydigan turli videolarni qila olish. | 3 xil turdagi video |
-| 10. Kino va karyera | 10-12-hafta | O‘z filmi, kanali va birinchi mijozi bilan bozorga chiqish. | 60-90 soniyalik film va himoya |
+| 10. Kino va karyera | 10-12-hafta | O‘z filmi, mijozga javob beradigan boti va birinchi takliflari bilan bozorga chiqish. | 60-90 soniyalik film va himoya |
 
 ## Obunalar: nima, qachon, qancha
 
 | Vosita | Narxi, oyiga | Qachon olinadi | Kursda necha oy | Ungacha bepul |
 | --- | --- | --- | --- | --- |
-| Claude Pro | $20 | 11-dars | 3 | 1-10-darslar bepul tarifda o‘tadi. |
+| Claude Pro | $20 | 13-dars | 2 | Loyiha, artefakt va skill bepul tarifda ham ishlaydi. Faqat limit yetmay qolsa oling. |
 | Google AI Pro | $19.99 | 19-dars | 2 | 16-18-darslar bepul limitda. Flow’da har kuni 50 bepul kredit bor. |
-| ElevenLabs Starter | $6 | 22-dars | 2 | Sinov uchun bepul kredit yetadi, lekin unda tijorat huquqi yo‘q. |
+| ElevenLabs Starter | $6 | 22-dars | 2 | Vazifalar uchun bepul kredit yetishi mumkin, lekin unda tijorat huquqi yo‘q. |
 | Higgsfield Starter | $19 | 25-dars | 1 | Kerak bo‘lgan haftadan oldin olmang. |
 | CapCut | bepul | 23-dars | - | Bepul versiya kurs uchun yetadi. |
 | Make va Telegram bot | bepul | 28-dars | - | Bepul tarifda oyiga 1 000 kredit va 2 ta faol ssenariy. |
 
-Bitta o‘quvchiga butun kurs: taxminan **$131**. Narxlar AQSH uchun, 27.12.2026 da tekshirilgan, O‘zbekistonda farq qilishi mumkin.
+Bitta o‘quvchiga butun kurs: taxminan **$111**. Narxlar AQSH uchun, 27.12.2026 da tekshirilgan, O‘zbekistonda farq qilishi mumkin.
 
 Olmaslik kerak: Kling, Seedance (Higgsfield ichida bor); Midjourney (Nano Banana Google obunasiga kiradi); Suno (Musiqani ElevenLabs’da yaratamiz); HeyGen (Avatar kerak bo‘lsa, avval bepul tarifida sinang); Yillik tariflar (Vositalar tez o‘zgaradi, faqat oylik oling).
 
@@ -98,6 +98,8 @@ Olmaslik kerak: Kling, Seedance (Higgsfield ichida bor); Midjourney (Nano Banana
 
 ## Darslar
 
+Har darsning to‘liq matni: [DARSLAR.md](DARSLAR.md).
+
 ### 1-bosqich. Start
 
 | Dars | Mavzu | Vosita | Nima yuklanadi |
@@ -127,8 +129,8 @@ Olmaslik kerak: Kling, Seedance (Higgsfield ichida bor); Midjourney (Nano Banana
 | Dars | Mavzu | Vosita | Nima yuklanadi |
 | --- | --- | --- | --- |
 | 10 | Loyiha, bilim fayllari va konnektor | Claude Projects | Loyiha ko‘rsatmasi va ikki javob solishtirilgan ekran rasmini yuklang. |
-| 11 | Artefakt va tayyor skilllar | Claude Pro | Hisoblagich artefakti va skill yoqilgan ekran rasmini yuklang. Izohga skill promptingizda nimani o‘zgartirganini yozing. |
-| 12 | Boss: o‘z skillingiz | Claude Pro | Skillingiz faylini yoki matnini va 3 ta sinov natijasini yuklang. |
+| 11 | Artefakt va tayyor skilllar | Claude | Hisoblagich artefakti va skill yoqilgan ekran rasmini yuklang. Izohga skill promptingizda nimani o‘zgartirganini yozing. |
+| 12 | Boss: o‘z skillingiz | Claude | Skillingiz faylini yoki matnini va 3 ta sinov natijasini yuklang. |
 
 ### 5-bosqich. Bozor va ssenariy
 
@@ -174,14 +176,14 @@ Olmaslik kerak: Kling, Seedance (Higgsfield ichida bor); Midjourney (Nano Banana
 
 | Dars | Mavzu | Vosita | Nima yuklanadi |
 | --- | --- | --- | --- |
-| 28 | Telegram kanal, bot va joylash | Telegram, Make, Instagram | Avtomatika ishlagan ekran rasmini yuklang va kanal havolasini qo‘shing. |
+| 28 | Telegram kanal va mijoz boti | Telegram, Make | Do‘stingiz bot bilan yozishgan va sizga xabar kelgan ekran rasmlarini yuklang. Kanal havolasini qo‘shing. |
 | 29 | Portfolio, narx va birinchi mijoz | Claude Artifacts | Portfolio havolasi va 3 ta paket hamda yuborilgan murojaatlar ko‘ringan faylni yuklang. Begona odamlarning shaxsiy ma’lumotini yopib qo‘ying. |
 | 30 | Boss: film va himoya | Hammasi | 60-90 soniyalik filmni yuklang. Izohga yozing: g‘oya, eng qiyin qaror, jami xarajat va keyingi 3 oylik reja. |
 
 ## Manbalar
 
 - [Claude narxlari](https://claude.com/pricing)
-- [Claude’ga skill yuklash](https://support.claude.com/en/articles/12512180)
+- [Claude’ga skill yuklash](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 - [Google Flow kreditlari](https://support.google.com/flow/answer/16526234)
 - [Google Flow ishlaydigan davlatlar](https://support.google.com/flow/answer/16353544)
 - [Higgsfield narxlari](https://higgsfield.ai/blog/higgsfield-pricing-explained)

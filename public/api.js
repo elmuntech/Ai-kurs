@@ -48,7 +48,7 @@ function seed(now) {
         comment: status === "back" ? uz("Harakat chiroyli chiqibdi. Lekin promptda ikkita harakat bor, shuning uchun qo'li buzilgan. Faqat bittasini qoldirib, qayta yarating.") : status === "ok" ? uz("Aniq va toza ish. Keyingisida yorug'likni ham promptda yozing.") : "" } });
   }
   put("progress", sid + ":" + cur, { sid, lid: cur, step: 1 });
-  put("tool", sid + ":claude", { sid, tool: "claude", price: 20, at: now - 22 * DAY });
+  put("tool", sid + ":claude", { sid, tool: "claude", price: 20, at: now - 17 * DAY });
   put("tool", sid + ":google", { sid, tool: "google", price: 19.99, at: now - 4 * DAY });
   put("meta", String(cur), { id: cur, video: "", note: uz("Avval kredit jadvalini tuzing, keyin yaratishni boshlang.") });
   return m;
