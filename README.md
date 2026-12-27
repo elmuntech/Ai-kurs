@@ -35,9 +35,19 @@ Parol berilmasa, birinchi ishga tushishda tasodifiy parol yaratilib, terminalda 
 Internetga chiqarganda HTTPS majburiy, aks holda kirish ishlamaydi. Nginx ortida `client_max_body_size` ni ham 300 MB qiling.
 `data/` papkasidan (baza va fayllar) muntazam nusxa oling. Topshirishdan oldin olib tashlangan fayllar serverdan o‘chiriladi.
 
+## GitHub Pages
+
+Settings, Pages bo‘limida «Deploy from a branch», branch va `/ (root)` papkasi tanlanadi. Manzillar:
+
+- Bosh sahifa: `https://elmuntech.github.io/Ai-kurs/`
+- O‘quvchi tomoni: `https://elmuntech.github.io/Ai-kurs/oquvchi/`
+- O‘qituvchi tomoni: `https://elmuntech.github.io/Ai-kurs/oqituvchi/`
+
+Pages’da server yo‘q, shuning uchun u yerda faqat namuna ishlaydi: ikkala tomon bitta brauzerda bir-birini ko‘radi, boshqa qurilmada ko‘rmaydi. Haqiqiy o‘quvchi bilan ishlash uchun `server.js` kerak.
+
 ## Demo
 
-`public/` papkasi oddiy statik sayt sifatida ochilsa, namuna ma’lumotli demo ishlaydi. Natijalar faqat shu brauzerda saqlanadi, yuklangan fayllar hech qayerga yuborilmaydi va sahifa yangilanguncha ko‘rinadi.
+`public/` papkasi oddiy statik sayt sifatida ochilsa, namuna ma’lumotli demo ishlaydi. Natijalar faqat shu brauzerda saqlanadi, yuklangan fayllar ham shu brauzerda qoladi va hech qayerga yuborilmaydi.
 
 ## Tuzilishi
 

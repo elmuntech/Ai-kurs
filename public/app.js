@@ -5,7 +5,7 @@ import { SKILLS, skillText } from "./skills.js";
 import { RULES, FORMULAS, compose } from "./prompts.js";
 import { METHOD } from "./method.js";
 import { art, ic, stars } from "./art.js";
-import { api, DEMO } from "./api.js";
+import { api, DEMO, SIDE } from "./api.js";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -83,12 +83,13 @@ function today() {
 const dur = m => m < 120 ? m + " daqiqa" : `${Math.round(m / 60)} soat`;
 function lrow(l, p, teacher) {
   const x = p[l.id], why = teacher || x?.sub ? "" : lockReason(p, l.id), cur = !teacher && !why && l.id === currentLesson(p) && !x?.sub;
-  const mark = teacher ? ic("arrow") : x?.sub ? (x.sub.status === "ok" ? stars(x.sub.stars) : chip(x.sub.status)) : why ? `<i class="lockic">${ic("lock")}</i>` : `<span class="btn low">${x?.step ? "Davom etish" : "Boshlash"}${ic("arrow")}</span>`;
-  return `<a class="lrow ${cur ? "now" : ""} ${why ? "shut" : ""}" href="#dars-${l.id}"><i class="lnum ${color(l)}"><b>${l.id}</b>dars</i><span class="ltext"><b>${esc(l.title)}</b><span class="mute">${esc(l.result)}</span></span><span class="sm mute ltime">${dur(l.min)}</span><span class="lmark">${mark}</span></a>`;
+  if (why) return `<div class="lrow shut"><i class="lnum ${color(l)}"><b>${l.id}</b>dars</i><span class="ltext"><b>${esc(l.title)}</b><span class="mute">${l.id > 1 ? `${l.id - 1}-dars tugagach ochiladi` : ""}</span></span><span class="ltime"></span><span class="lmark"><i class="lockic">${ic("lock")}</i></span></div>`;
+  const mark = teacher ? ic("arrow") : x?.sub ? (x.sub.status === "ok" ? stars(x.sub.stars) : chip(x.sub.status)) : `<span class="btn low">${x?.step ? "Davom etish" : "Boshlash"}${ic("arrow")}</span>`;
+  return `<a class="lrow ${cur ? "now" : ""}" href="#dars-${l.id}"><i class="lnum ${color(l)}"><b>${l.id}</b>dars</i><span class="ltext"><b>${esc(l.title)}</b><span class="mute">${esc(l.result)}</span></span><span class="sm mute ltime">${dur(l.min)}</span><span class="lmark">${mark}</span></a>`;
 }
 function path(teacher) {
   const p = teacher ? {} : S.progress;
-  return `<div class="row sp" style="margin:24px 0 24px"><h1>30 ta dars</h1><p class="mute">${teacher ? "Darsni oching: to'liq matni, qanday o'tish va test javoblari ichida." : "1-darsdan boshlab, tartib bilan. Ishni yuklasangiz, keyingisi ochiladi."}</p></div>
+  return `<div class="row sp" style="margin:24px 0 24px"><h1>30 ta dars</h1><p class="mute">${teacher ? "Darsni oching: to'liq matni, qanday o'tish va test javoblari ichida." : "Bitta darsni to'liq tugatasiz, vazifasini yuklaysiz, keyin navbatdagisi ochiladi."}</p></div>
   ${STAGES.map(m => `<section class="part" id="m${m.n}"><div class="phead ${m.color}"><div><span class="sm">${m.n}-bosqich, ${m.weeks}</span><h2>${esc(m.name)}</h2><p>${esc(m.goal)}</p></div>${art(m.n)}</div>${m.lessons.map(l => lrow(l, p, teacher)).join("")}</section>`).join("")}`;
 }
 
@@ -106,7 +107,8 @@ const teachBox = l => l.teach.map(([t, d, ex], i) => `<article class="teach"><i 
 const errBox = l => `<div><h3 style="margin-bottom:8px">Tiqilib qolsangiz</h3><div class="list">${l.err.map(([q, x]) => `<details><summary>${esc(q)}</summary><p>${esc(x)}</p></details>`).join("")}</div></div>`;
 function lessonPage(id) {
   const l = lesson(id), p = S.progress[id], why = p?.sub ? "" : lockReason(S.progress, id);
-  if (why) return `${head(l)}<section class="card pane"><div class="note sun row"><i class="lockic">${ic("lock")}</i><div style="flex:1"><b>Bu dars hali yopiq</b><p>${esc(why)}</p></div><a class="btn low" href="#dars-${currentLesson(S.progress)}">Hozirgi darsga o'tish</a></div>${brief(l)}<div><h2>Darsda nima bo'ladi</h2><ol class="learn" style="margin-top:10px">${l.teach.map((t, i) => `<li><b>${i + 1}.</b>${esc(t[0])}</li>`).join("")}</ol></div><div><h3>Vazifa</h3><p>${esc(l.task)}</p></div></section>`;
+  // Yopiq darsning ichi ko'rsatilmaydi, faqat uni ochish uchun nima qilish kerakligi
+  if (why) { const c = lesson(currentLesson(S.progress)), wait = lockReason(S.progress, c.id); return `<section class="card empty ${color(l)}"><i class="lockic">${ic("lock")}</i><h1>${id}-dars yopiq</h1><p class="lead">${wait ? esc(wait) : c.id !== id - 1 ? `Darslar tartib bilan ochiladi. Siz hozir ${c.id}-darsdasiz.` : `Avval ${c.id}-darsni oxirigacha tugating: o'qing, amaliyot va testni bajaring, vazifani yuklang. Shunda ${id}-dars ochiladi.`}</p><a class="btn" href="#${wait ? "darslar" : "dars-" + c.id}">${wait ? "Darslar ro'yxati" : c.id + "-darsga o'tish"}${ic("arrow")}</a></section>`; }
   const stepOk = (p?.step || 0) >= l.steps.length, quizOk = !l.quiz.length || !!p?.quiz;
   const seen = p?.step || p?.sub || mem.get(own("idea" + id));
   const list = [["idea", "Dars", "O'qib chiqing", !!seen, true], ["steps", "Amaliyot", `${p?.step || 0} / ${l.steps.length} qadam`, stepOk, !!seen],
@@ -144,8 +146,8 @@ function taskPane(l, p) {
   const mine = s ? `<div class="note"><b>Yuklagan ishingiz, ${day(s.at)}</b>${fileList(s.files)}<p class="answer">${esc(s.text)}</p>${s.link ? `<a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">Ish havolasi</a>` : ""}</div>` : "";
   const open = l.id < TOTAL && !lockReason(S.progress, l.id + 1);
   const gift = open && !sent(S.progress[l.id + 1]) ? SKILLS.filter(x => x.from === l.id + 1) : [];
-  const next = open ? `${gift.map(g => `<div class="note lilac row"><i class="lockic">${ic("gift")}</i><div style="flex:1"><b>Yangi skill ochildi: ${esc(g.name)}</b><p>${esc(g.what)}</p></div></div>`).join("")}<div><a class="btn" href="#dars-${l.id + 1}">${l.boss ? `${l.stage + 1}-bosqichni boshlash` : "Keyingi dars"}${ic("arrow")}</a></div>` : "";
-  if (s?.status === "wait") return `${top}<div class="note sun"><b>Ishingiz o'qituvchida.</b><p>${l.boss ? (l.id < TOTAL ? "Qabul qilinsa, keyingi bosqich ochiladi. Ungacha prompt konstruktorida mashq qiling." : "Bu yakuniy ish. O'qituvchi himoyadan keyin baholaydi.") : "Kutib o'tirmang, keyingi dars ochildi."}</p></div>${mine}${next}`;
+  const next = open ? `${gift.map(g => `<div class="note lilac row"><i class="lockic">${ic("gift")}</i><div style="flex:1"><b>Yangi skill ochildi: ${esc(g.name)}</b><p>${esc(g.what)}</p></div></div>`).join("")}<div><a class="btn" href="#dars-${l.id + 1}">${l.boss ? `${l.stage + 1}-bosqichni boshlash` : `${l.id + 1}-darsni boshlash`}${ic("arrow")}</a></div>` : "";
+  if (s?.status === "wait") return `${top}<div class="note sun"><b>Ishingiz o'qituvchida.</b><p>${l.boss ? (l.id < TOTAL ? "Qabul qilinsa, keyingi bosqich ochiladi. Ungacha prompt konstruktorida mashq qiling." : "Bu yakuniy ish. O'qituvchi himoyadan keyin baholaydi.") : l.id + 1 + "-dars ochildi, davom etavering."}</p></div>${mine}${next}`;
   if (s?.status === "ok") return `${top}<div class="note mint"><div class="row sp"><b>${l.boss ? "Boss yengildi" : "Qabul qilindi"}: +${lessonXp(l.id, p)} XP</b>${stars(s.stars)}</div><p>${esc(s.comment)}</p></div>${mine}${next}`;
   const up = ui.up?.lid === l.id ? ui.up : null;
   return `${s ? `<div class="note coral"><b>Nimani tuzatish kerak</b><p>${esc(s.comment)}</p></div>` : ""}${top}${marks}
@@ -154,7 +156,7 @@ function taskPane(l, p) {
     : d.files.length < MAX_FILES ? `<label class="drop">${ic("up")}<b>${d.files.length ? "Yana fayl qo'shish" : "Faylni tanlang yoki shu yerga tashlang"}</b><span class="mute sm">Rasm, video, ovoz, PDF yoki hujjat</span><input type="file" id="fl" multiple accept="${ACCEPT}"></label>` : ""}</div>
   <label class="f">Fayl katta bo'lsa, havolasi<input id="lnk" name="link" type="url" inputmode="url" placeholder="https://" value="${esc(d.link)}"></label>
   <label class="f">Izoh<textarea id="ans" name="text" maxlength="8000" placeholder="Vazifada so'ralgan izoh, nima qiyin bo'ldi">${esc(d.text)}</textarea></label>
-  <div><button class="btn" ${up ? "disabled" : ""}>${s ? "Qayta topshirish" : "Topshirib, keyingisini ochish"}${ic("arrow")}</button></div></form>`;
+  <div><button class="btn" ${up ? "disabled" : ""}>${s ? "Qayta topshirish" : l.id < TOTAL && !l.boss ? `Topshirish va ${l.id + 1}-darsni ochish` : "Topshirish"}${ic("arrow")}</button></div></form>`;
 }
 function awards() {
   const s = stats(S.progress, S.now), b = badges(S.progress, S.now), icon = ["check", "star", "book", "redo", "clock", "star"];
@@ -203,7 +205,7 @@ function people() {
   const q = queue(), boss = q.filter(x => x.l.boss).length, inv = ui.invite;
   return `<div class="grid"><section class="card w7 sun"><h3>Tekshirishni kutmoqda</h3><p class="big num">${q.length}</p><p>${boss ? `${boss} tasi boss: o'quvchi keyingi bosqichga o'ta olmay turibdi.` : q.length ? "O'quvchi javobingizni kutyapti." : "Hamma ish tekshirilgan."}</p><div class="end"><a class="btn" href="#tekshirish">Tekshirish${ic("arrow")}</a></div></section>
   <form data-form="add" class="card w5 lilac"><h2>O'quvchi qo'shish</h2><label class="f">Ism va familiya<input id="nm" name="name" required maxlength="80" autocomplete="off"></label><div class="end"><button class="btn">Kod olish</button></div></form>
-  ${inv ? `<section class="card w12 ink"><h3>${esc(inv.name)} uchun kirish kodi</h3><p class="code num">${esc(inv.code)}</p><p class="mute">Kod faqat hozir ko'rinadi. Yo'qolsa, yangisini berasiz.</p><div class="row"><button class="btn" data-act="copyInvite">${ic("copy")}Taklif matnini nusxalash</button><button class="btn alt" data-act="closeInvite">Yopish</button></div></section>` : ""}
+  ${inv ? `<section class="card w12 ink"><h3>${esc(inv.name)} uchun kirish kodi</h3><p class="code num">${esc(inv.code)}</p><p class="mute">${SIDE ? "Namunada kod so'ralmaydi: yangi o'quvchi «O'quvchi tomoni» sahifasida tugma bo'lib chiqadi." : "Kod faqat hozir ko'rinadi. Yo'qolsa, yangisini berasiz."}</p><div class="row"><button class="btn" data-act="copyInvite">${ic("copy")}Taklif matnini nusxalash</button><button class="btn alt" data-act="closeInvite">Yopish</button></div></section>` : ""}
   ${rows.length ? rows.map(r => { const l = lesson(r.st.current), why = lockReason(r.progress, l.id); return `<section class="card w6 person"><div class="row sp"><div class="row"><span class="ava ${color(l)}">${esc(r.name[0])}</span><div><h2>${esc(r.name)}</h2><span class="mute sm">${r.st.level}, ${r.st.xp} XP</span></div></div>${r.quiet >= 2 ? `<span class="chip back">${r.quiet} haftadan beri ish yo'q</span>` : `<span class="chip">${r.last ? `Oxirgi ish: ${day(r.last)}` : "Hali boshlamagan"}</span>`}</div>
     <div class="ten" role="img" aria-label="30 darsdan ${r.st.done} tasi yuklandi">${STAGES.map(s => `<i class="${s.color}"><b style="width:${pct(stageCount(r.progress, s.n), 3)}%"></b></i>`).join("")}</div>
     <p><b>${l.id}-dars. ${esc(l.title)}</b><br><span class="mute">${why ? esc(why) : `${r.progress[l.id]?.step || 0} / ${l.steps.length} qadam bajarilgan`}</span></p>
@@ -256,7 +258,8 @@ function render() {
   const views = T ? { asosiy: people, tekshirish: review, dastur: () => id ? teacherLesson(id) : path(true), promptlar: prompts, asboblar: toolsPage, metodika: method }
     : { bugun: today, darslar: () => id ? lessonPage(id) : path(false), promptlar: prompts, asboblar: toolsPage, yutuqlar: awards };
   const n = T ? queue().length : LESSONS.filter(l => S.progress[l.id]?.sub?.status === "back").length;
-  const demo = DEMO ? `<div class="demo"><div class="seg">${[["dilnoza", "O'quvchi, 7-bosqich"], ["yangi", "Yangi o'quvchi"], ["teacher", "O'qituvchi"]].map(([k, t]) => `<button data-act="as" data-k="${k}" aria-pressed="${api.as === k}">${t}</button>`).join("")}</div><span>Namuna: ismlar va natijalar o'ylab topilgan.</span><button data-act="reset" style="text-decoration:underline;min-height:40px">Boshidan</button></div>` : "";
+  const who = SIDE === "teacher" ? [] : SIDE ? api.people().map(x => [x.id, x.name.split(" ")[0]]) : [["dilnoza", "O'quvchi, 7-bosqich"], ["yangi", "Yangi o'quvchi"], ["teacher", "O'qituvchi"]];
+  const demo = DEMO ? `<div class="demo">${SIDE ? `<b class="side">${T ? "O'qituvchi tomoni" : "O'quvchi tomoni"}</b>` : ""}${who.length ? `<div class="seg">${who.map(([k, t]) => `<button data-act="as" data-k="${k}" aria-pressed="${api.as === k}">${esc(t)}</button>`).join("")}</div>` : ""}${SIDE ? `<a class="link" href="../${T ? "oquvchi" : "oqituvchi"}/" target="_blank">${T ? "O'quvchi tomonini ochish" : "O'qituvchi tomonini ochish"}</a>` : ""}<span>Namuna: ma'lumot faqat shu brauzerda saqlanadi.</span><button data-act="reset" style="text-decoration:underline;min-height:40px">Boshidan</button></div>` : "";
   const name = T ? uz("O'qituvchi") : S.me.name;
   $("#app").innerHTML = uz(`<div class="shell">${demo}<header><a class="logo" href="#${nav[0][0]}"><i>${ic("play")}</i>AI kurs</a>
   <nav aria-label="Asosiy menyu">${nav.map(([k, t, i]) => `<a href="#${k}" ${page === k ? 'aria-current="page"' : ""}>${ic(i)}<span>${t}</span>${n && k === (T ? "tekshirish" : "darslar") ? `<b>${n}</b>` : ""}</a>`).join("")}</nav>
@@ -342,7 +345,7 @@ document.addEventListener("submit", e => {
     if (k === "submit") {
       await send("submit", { lid: id, text: d.text, link: d.link, files: draft(id).files.map(f => f.id) });
       mem.set(own("draft" + id), null); ui.stage[id] = "task"; render(); boom(); $(".lesson").scrollIntoView();
-      toast(lesson(id).boss ? "Boss ishi yuklandi. O'qituvchi tekshiradi." : "Ish yuklandi, keyingi dars ochildi.");
+      toast(lesson(id).boss ? "Boss ishi yuklandi. O'qituvchi tekshiradi." : `${id}-dars tugadi, ${id + 1}-dars ochildi.`);
     }
     if (k === "tool") { await send("tool", { tool: f.dataset.tool, on: true, price: d.price.replace(",", ".") }); render(); toast("Yozib qo'yildi. Avtomatik uzaytirish sanasini eslab qoling."); }
     if (k === "add") { ui.invite = await send("addStudent", d); render(); scrollTo(0, 0); }
@@ -356,3 +359,5 @@ document.addEventListener("submit", e => {
 });
 addEventListener("hashchange", () => { render(); if (!location.hash.startsWith("#bosqich-")) scrollTo(0, 0); });
 api.state().then(s => { S = s; render(); }).catch(e => { $("#app").innerHTML = `<p class="boot">${esc(e.message)}</p>`; });
+// Ikkinchi oynada (o'qituvchi yoki o'quvchi tomonida) nimadir o'zgarsa, bu oyna ham yangilanadi
+api.onOther?.(() => /INPUT|TEXTAREA/.test(document.activeElement?.tagName) || run(async () => { S = await api.state(); render(); }));

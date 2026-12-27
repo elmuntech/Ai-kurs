@@ -4,6 +4,8 @@ import { LESSONS, uz } from "./curriculum.js";
 import { art } from "./art.js";
 
 export const DEMO = document.querySelector("meta[name=kurs-mode]").content === "demo";
+// GitHub Pages'da ikki alohida kirish bor: /oquvchi/ va /oqituvchi/. Bitta brauzerda ochilsa, ma'lumoti umumiy.
+export const SIDE = document.querySelector("meta[name=kurs-side]")?.content || "";
 
 async function call(path, body) {
   let r;
@@ -34,6 +36,14 @@ const remote = {
 
 // ---- demo ----
 const KEY = "ai-kurs-demo-2", blobs = new Map();
+// Yuklangan fayllar shu brauzerning IndexedDB xotirasida turadi, shunda ikkinchi oynada ham ko'rinadi
+let idb;
+const files = (mode, f) => new Promise(ok => {
+  try {
+    idb ||= new Promise((y, n) => { const q = indexedDB.open("ai-kurs-fayllar", 1); q.onupgradeneeded = () => q.result.createObjectStore("f"); q.onsuccess = () => y(q.result); q.onerror = n; });
+    idb.then(db => { const q = f(db.transaction("f", mode).objectStore("f")); q.onsuccess = () => ok(q.result); q.onerror = () => ok(); }).catch(() => ok());
+  } catch { ok(); }
+});
 let mem = {};
 function seed(now) {
   const m = {}, put = (k, i, o) => { m[k + "/" + i] = o; }, DAY = 864e5, cur = 21, sid = "dilnoza";
@@ -54,31 +64,39 @@ function seed(now) {
   return m;
 }
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
+function sync() {
+  let raw; try { raw = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  if (raw) mem = raw; else if (!Object.keys(mem).length) { mem = seed(Date.now()); persist(); }
+}
 const store = { get: (k, i) => mem[k + "/" + i], put: (k, i, o) => { mem[k + "/" + i] = o; persist(); },
   del: (k, i) => { delete mem[k + "/" + i]; persist(); },
   all: k => Object.keys(mem).filter(x => x.startsWith(k + "/")).map(x => mem[x]) };
 const local = {
-  as: "dilnoza",
+  as: { teacher: "teacher", student: "yangi" }[SIDE] || "dilnoza",
+  people: () => store.all("student").filter(s => !s.archived),
   user() { return this.as === "teacher" ? { role: "teacher" } : { role: "student", id: this.as }; },
   async state() {
-    if (!Object.keys(mem).length) { try { mem = JSON.parse(localStorage.getItem(KEY)) || seed(Date.now()); } catch { mem = seed(Date.now()); } persist(); }
-    if (this.as !== "teacher" && store.get("student", this.as)?.archived) this.as = "teacher";
+    sync();
+    if (this.as !== "teacher" && (!store.get("student", this.as) || store.get("student", this.as).archived)) this.as = SIDE === "student" && this.people()[0]?.id || "teacher";
+    for (const f of store.all("file")) if (!f.id.startsWith("namuna") && !blobs.has(f.id)) { const b = await files("readonly", o => o.get(f.id)); if (b) blobs.set(f.id, URL.createObjectURL(b)); }
     return structuredClone(view(store, this.user(), Date.now()));
   },
   async act(action, a) {
+    sync();
     const ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", c = () => Array.from({ length: 4 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join("");
     const r = act(store, this.user(), action, a, { now: Date.now(), id: () => "s" + Date.now(), code: () => c() + "-" + c(), hash: () => "" });
     return { result: r?.code ? r : null, state: await this.state() };
   },
-  // Demoda fayl faqat sahifa ochiq turganda ko'rinadi, hech qayerga yuborilmaydi
+  // Demoda fayl shu brauzerda qoladi, hech qayerga yuborilmaydi
   url: f => f.id.startsWith("namuna") ? "data:image/svg+xml," + encodeURIComponent(art(LESSONS[+f.id.slice(6) - 1].stage)) : blobs.get(f.id) || "",
   zip: () => "",
   async upload(file, lid, progress) {
-    canUpload(store, this.user(), lid);
+    sync(); canUpload(store, this.user(), lid);
     const f = { id: "f" + Date.now() + blobs.size, sid: this.as, lid, name: file.name, type: file.type, size: file.size };
-    blobs.set(f.id, URL.createObjectURL(file)); store.put("file", f.id, f); progress(1);
+    blobs.set(f.id, URL.createObjectURL(file)); await files("readwrite", o => o.put(file, f.id)); store.put("file", f.id, f); progress(1);
     return { id: f.id, name: f.name, type: f.type, size: f.size };
   },
-  async reset() { mem = seed(Date.now()); persist(); },
+  async reset() { mem = seed(Date.now()); persist(); blobs.clear(); await files("readwrite", o => o.clear()); },
+  onOther(f) { addEventListener("storage", e => e.key === KEY && f()); },
 };
 export const api = DEMO ? local : remote;
